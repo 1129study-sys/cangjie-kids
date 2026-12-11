@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>倉頡小博士 - 香港第三代倉頡互動學習</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 52%, #FCE7F3 100%);
+      --card-bg: #FFFFFF;
+      --primary: #0284C7;
+      --primary-dark: #0369A1;
+      --accent: #F59E0B;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --border-soft: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 8px 10px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    /* 頂部標題列 */
+    .top-header {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      border: 2px solid #BAE6FD;
+      margin-bottom: 8px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .owl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FEF08A, #FDE047);
+      border: 2px solid #EAB308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 #CA8A04;
+      transition: transform 0.1s;
+    }
+    .owl-btn:active { transform: scale(0.92); }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #0369A1;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dict-pill {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* 8 大功能導覽列 */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .nav-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 6px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 2px 0 #CBD5E1;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0284C7, #0EA5E9);
+      color: #FFFFFF;
+      border-color: #0369A1;
+      box-shadow: 0 2px 0 #0369A1;
+    }
+
+    /* 主內容卡片 */
+    .main-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      border: 2px solid #E2E8F0;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0F172A;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: #475569;
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* 1. 字根總覽 */
+    .cat-group {
+      margin-bottom: 8px;
+      border-radius: 12px;
+      padding: 7px;
+      border: 1.5px solid #E2E8F0;
+    }
+    .cat-phil { background: #FFFBEB; border-color: #FDE68A; }
+    .cat-stroke { background: #F0F9FF; border-color: #BAE6FD; }
+    .cat-body { background: #ECFDF5; border-color: #A7F3D0; }
+    .cat-shape { background: #FAF5FF; border-color: #E9D5FF; }
+    .cat-diff { background: #FFF1F2; border-color: #FECDD3; }
+
+    .cat-label {
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .root-chips {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .root-chip {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 5px 2px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #CBD5E1;
+    }
+    .root-chip:active { transform: translateY(1px); }
+    .root-chip .rc-en { font-size: 10px; font-weight: 900; color: #64748B; line-height: 1; }
+    .root-chip .rc-zh { font-size: 16px; font-weight: 900; color: #0F172A; line-height: 1.2; }
+
+    /* 2. 輔助字形（齊全 24 組 + 分類篩選） */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .filter-pill {
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #0284C7;
+      border-color: #0369A1;
+      color: #FFFFFF;
+    }
+
+    .aux-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .aux-card {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .aux-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+    .aux-main-root {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #0369A1;
+    }
+    .aux-cat-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+      margin-left: 4px;
+    }
+    .aux-drill-btn {
+      background: #0EA5E9;
+      color: #FFF;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .aux-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .aux-badge {
+      background: #FFFFFF;
+      border: 1.5px solid #BAE6FD;
+      color: #0F172A;
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* 4. 取碼規則 */
+    .rule-card {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 7px;
+    }
+    .rule-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #0369A1;
+      margin-bottom: 3px;
+    }
+    .rule-desc {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+    .rule-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ex-pill {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 單屏打字舞台 */
+    .practice-stage {
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 9px;
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-badge {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1.5px solid #86EFAC;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    .mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+    }
+    .mini-btn.flag {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #DC2626;
+    }
+
+    .char-and-slots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .target-char-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 3px solid #16A34A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 900;
+      color: #14532D;
+      box-shadow: 0 3px 0 #86EFAC;
+      flex-shrink: 0;
+    }
+
+    .slots-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .code-slot {
+      width: 44px;
+      height: 50px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #94A3B8;
+      font-size: 15px;
+    }
+    .code-slot.active {
+      border-color: #F59E0B;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+    .code-slot.filled {
+      border-color: #16A34A;
+      background: #F0FDF4;
+      color: #15803D;
+    }
+    .code-slot .s-zh { font-size: 18px; line-height: 1.1; }
+    .code-slot .s-en { font-size: 10px; line-height: 1; margin-top: 2px; }
+
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .ctrl-btn {
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1.5px solid #CBD5E1;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ctrl-hint { background: #FEF9C3; border-color: #FDE047; color: #854D0E; }
+    .ctrl-glow { background: #F3E8FF; border-color: #D8B4FE; color: #6B21A8; }
+    .ctrl-back { background: #FFE4E6; border-color: #FDA4AF; color: #9F1239; }
+    .ctrl-clear { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
+
+    .hint-banner {
+      margin-top: 7px;
+      background: #FEF3C7;
+      border: 1.5px solid #FCD34D;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350F;
+      text-align: center;
+      display: none;
+    }
+    .hint-banner.show { display: block; }
+
+    /* 7 關卡選擇網格 */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .level-btn {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #CBD5E1;
+    }
+    .level-btn.active {
+      background: linear-gradient(135deg, #16A34A, #22C55E);
+      border-color: #15803D;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #15803D;
+    }
+    .level-btn .lv-name { font-size: 13px; font-weight: 900; }
+    .level-btn .lv-sub { font-size: 10px; font-weight: 700; opacity: 0.92; margin-top: 2px; }
+
+    /* 怪字圖鑑 */
+    .subtab-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .subtab-btn {
+      background: #FDF2F8;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 10px;
+      padding: 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #9D174D;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #DB2777, #EC4899);
+      color: #FFFFFF;
+      border-color: #BE185D;
+    }
+
+    .weird-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .weird-card {
+      background: #FFFFFF;
+      border: 1.5px solid #FBCFE8;
+      border-radius: 11px;
+      padding: 7px 4px;
+      text-align: center;
+      box-shadow: 0 2px 0 #F9A8D4;
+      cursor: pointer;
+    }
+    .weird-card:active { transform: translateY(1px); }
+    .weird-card .w-ch { font-size: 24px; font-weight: 900; color: #831843; }
+    .weird-card .w-cd { font-size: 11px; font-weight: 800; color: #DB2777; margin-top: 2px; }
+
+    /* 自訂默書與匯入/匯出區 */
+    .dict-textarea {
+      width: 100%;
+      min-height: 74px;
+      border: 2px solid #BAE6FD;
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+      user-select: text;
+    }
+    .dict-textarea:focus { border-color: #0284C7; }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0284C7, #0EA5E9);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 9px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0369A1;
+      margin-top: 6px;
+    }
+    .primary-btn:active { transform: translateY(1px); }
+
+    .io-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .import-btn {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1.5px solid #6EE7B7;
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #6EE7B7;
+      text-align: center;
+    }
+    .import-btn:active { transform: translateY(1px); }
+
+    .export-btn {
+      background: #FFFBEB;
+      color: #92400E;
+      border: 1.5px solid #FCD34D;
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #FCD34D;
+      text-align: center;
+    }
+    .export-btn:active { transform: translateY(1px); }
+
+    .dict-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .dp-card {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .dp-card.unlisted {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+    }
+    .dp-ch { font-size: 20px; font-weight: 900; color: #0F172A; }
+    .dp-cd { font-size: 10.5px; font-weight: 800; color: #15803D; margin-top: 2px; }
+    .dp-input-row {
+      display: flex;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .dp-input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #FB923C;
+      border-radius: 6px;
+      padding: 2px 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      user-select: text;
+    }
+    .dp-save {
+      background: #EA580C;
+      color: #FFF;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 8. 學習成就 */
+    .ach-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .ach-stat-box {
+      background: #F0F9FF;
+      border: 1.5px solid #BAE6FD;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .ach-num { font-size: 20px; font-weight: 900; color: #0369A1; }
+    .ach-lbl { font-size: 11px; font-weight: 800; color: #475569; }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .badge-card {
+      border-radius: 12px;
+      padding: 8px;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.55;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      box-shadow: 0 2px 0 #FDE68A;
+    }
+    .badge-ico { font-size: 26px; }
+    .badge-name { font-size: 12.5px; font-weight: 900; color: #0F172A; }
+    .badge-desc { font-size: 10.5px; color: #64748B; }
+
+    .mastered-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 110px;
+      overflow-y: auto;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 6px;
+      border: 1px solid #E2E8F0;
+    }
+    .m-chip {
+      background: #DCFCE7;
+      color: #166534;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* 虛擬倉頡鍵盤 */
+    .keyboard-dock {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 7px 5px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      border: 2px solid #CBD5E1;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+    .kb-row:last-child { margin-bottom: 0; }
+
+    .kb-key {
+      flex: 1;
+      max-width: 46px;
+      height: 44px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #94A3B8;
+      transition: transform 0.08s, box-shadow 0.08s;
+      padding: 0;
+    }
+    .kb-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 #94A3B8;
+    }
+
+    .k-phil { background: #FEF9C3; border-color: #FACC15; box-shadow: 0 2px 0 #CA8A04; }
+    .k-stroke { background: #E0F2FE; border-color: #38BDF8; box-shadow: 0 2px 0 #0284C7; }
+    .k-body { background: #DCFCE7; border-color: #4ADE80; box-shadow: 0 2px 0 #16A34A; }
+    .k-shape { background: #F3E8FF; border-color: #C084FC; box-shadow: 0 2px 0 #9333EA; }
+    .k-diff { background: #FFE4E6; border-color: #FB7185; box-shadow: 0 2px 0 #E11D48; }
+    .k-empty { background: #F1F5F9; border-color: #E2E8F0; color: #94A3B8; box-shadow: 0 2px 0 #CBD5E1; }
+
+    .kb-key.glow {
+      animation: pulseGlow 0.9s infinite alternate;
+      border-width: 2.5px;
+      border-color: #EA580C;
+      background: #FFEDD5 !important;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1); box-shadow: 0 0 4px #F97316; }
+      to { transform: scale(1.07); box-shadow: 0 0 12px #EA580C; }
+    }
+
+    .kb-en { font-size: 10px; font-weight: 900; color: #475569; line-height: 1; }
+    .kb-zh { font-size: 15px; font-weight: 900; color: #0F172A; line-height: 1.15; }
+    .kb-key.blind-mode .kb-zh { visibility: hidden; }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 450px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border: 2px solid #BAE6FD;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 6px;
+    }
+    .modal-title { font-size: 16px; font-weight: 900; color: #0F172A; }
+    .modal-close {
+      background: #F1F5F9;
+      border: none;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* Toast 提示 */
+    .toast-msg {
+      position: fixed;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 1200;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Debug 面板 */
+    .dbg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .dbg-tab {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dbg-tab.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .dbg-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 8px;
+      background: #F8FAFC;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dbg-ok { color: #16A34A; font-weight: 900; }
+    .dbg-err { color: #DC2626; font-weight: 900; }
+    .dbg-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 7px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- 頂部標題列 -->
+  <header class="top-header">
+    <div class="brand-box">
+      <button type="button" class="owl-btn" id="owlTrigger" title="連按5下或按 Ctrl+Shift+D 開啟老師面板">🦉</button>
+      <div class="brand-text">
+        <div class="brand-title">倉頡小博士</div>
+        <div class="brand-sub">香港第三代倉頡互動學習</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="dict-pill" id="dictCountPill">目前字庫：0 字</span>
+    </div>
+  </header>
+
+  <!-- 8 大學習分頁導航 -->
+  <nav class="nav-grid" id="mainNav">
+    <button type="button" class="nav-btn active" data-tab="roots">🏠 字根總覽</button>
+    <button type="button" class="nav-btn" data-tab="aux">🧩 輔助字形</button>
+    <button type="button" class="nav-btn" data-tab="keyboard">🎹 鍵盤盲打</button>
+    <button type="button" class="nav-btn" data-tab="rules">📖 取碼規則</button>
+    <button type="button" class="nav-btn" data-tab="levels">🎮 拆字闖關</button>
+    <button type="button" class="nav-btn" data-tab="weird">👾 怪字圖鑑</button>
+    <button type="button" class="nav-btn" data-tab="dictation">📝 自訂默書</button>
+    <button type="button" class="nav-btn" data-tab="achieve">🏆 學習成就</button>
+  </nav>
+
+  <!-- 主內容區塊 -->
+  <main class="main-card">
+    <!-- 1. 字根總覽 -->
+    <section class="tab-pane active" id="tab-roots">
+      <div class="section-title">
+        <span>🏠 24 個基本字根＋難字鍵總覽</span>
+        <span style="font-size:11px;color:#0284C7;">點擊字根看口訣與例字</span>
+      </div>
+      <div id="rootsContainer"></div>
+    </section>
+
+    <!-- 2. 輔助字形（齊全 24 組） -->
+    <section class="tab-pane" id="tab-aux">
+      <div class="section-title">
+        <span>🧩 全部 24 組輔助字形（變身）</span>
+        <span style="font-size:11px;color:#0284C7;">齊全 24 個字根家族</span>
+      </div>
+      <div class="filter-pills" id="auxFilterPills">
+        <button type="button" class="filter-pill active" data-auxcat="all">全部 24 組</button>
+        <button type="button" class="filter-pill" data-auxcat="phil">🟡 哲理 (A–G)</button>
+        <button type="button" class="filter-pill" data-auxcat="stroke">🔵 筆劃 (H–N)</button>
+        <button type="button" class="filter-pill" data-auxcat="body">🟢 人體 (O–R)</button>
+        <button type="button" class="filter-pill" data-auxcat="shape">🟣 字形 (S–Y)</button>
+      </div>
+      <div class="aux-list" id="auxContainer"></div>
+    </section>
+
+    <!-- 3. 鍵盤盲打 -->
+    <section class="tab-pane" id="tab-keyboard">
+      <div class="section-title">
+        <span>🎹 鍵盤記憶盲打訓練</span>
+        <span class="stage-badge" id="kbScoreBadge">得分: 0 ｜ 連勝: 0</span>
+      </div>
+      <p class="section-desc">下方鍵盤已隱藏中文字根！請憑記憶撳出顯示字根對應嘅英文鍵位：</p>
+      <div class="practice-stage" style="text-align:center;">
+        <div style="font-size:12px;font-weight:800;color:#92400E;" id="kbCatHint">類別提示：哲理類</div>
+        <div class="target-char-box" id="kbTargetRoot" style="margin:10px auto;width:82px;height:82px;font-size:48px;">日</div>
+        <div style="font-size:12px;font-weight:800;color:#475569;" id="kbFeedback">請憑記憶撳出對應英文按鍵</div>
+      </div>
+    </section>
+
+    <!-- 4. 取碼規則 -->
+    <section class="tab-pane" id="tab-rules">
+      <div class="section-title">
+        <span>📖 第三代倉頡取碼規則</span>
+      </div>
+      <p class="section-desc">記住「由上而下、由左而右、由外而內」及「字首最多2碼、字身最多3碼」，點擊例字即可試打！</p>
+      <div id="rulesContainer"></div>
+    </section>
+
+    <!-- 5. 拆字闖關 -->
+    <section class="tab-pane" id="tab-levels">
+      <div class="section-title">
+        <span>🎮 七大難度拆字闖關</span>
+        <span style="font-size:11px;color:#16A34A;">動態從字庫抽題（已排除 X 難字）</span>
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+      <div id="stage-levels"></div>
+    </section>
+
+    <!-- 6. 怪字圖鑑 -->
+    <section class="tab-pane" id="tab-weird">
+      <div class="section-title">
+        <span>👾 奇形怪字圖鑑與特訓</span>
+      </div>
+      <div class="subtab-row">
+        <button type="button" class="subtab-btn active" data-wsub="book">🔍 怪字圖鑑</button>
+        <button type="button" class="subtab-btn" data-wsub="drill">🎯 怪字特訓</button>
+      </div>
+      <div id="weirdBookView"></div>
+      <div id="weirdDrillView" style="display:none;"></div>
+    </section>
+
+    <!-- 7. 自訂默書 -->
+    <section class="tab-pane" id="tab-dictation">
+      <div class="section-title">
+        <span>📝 小學生自訂默書查碼練習</span>
+        <span class="stage-badge" id="dictTabCountBadge">目前字庫：0 字</span>
+      </div>
+      <div id="dictationSetupView">
+        <p class="section-desc">貼上學校默書詞語或課文生字（自動過濾標點符號、數字、英文同重複字）：</p>
+        <textarea class="dict-textarea" id="dictInput" placeholder="例如：香港 快樂 學習 蝴蝶 謝謝 龜 鳳 龍 辣 材 想 感">香港 快樂 學習 蝴蝶 謝謝 龜 鳳 龍 辣 材 想 感</textarea>
+        <button type="button" class="primary-btn" id="startDictationBtn">🚀 開始默書打字練習</button>
+        <div class="io-btn-grid">
+          <button type="button" class="import-btn" id="dictImportBtn">📂 匯入標準 cj3-13053.txt 字庫</button>
+          <button type="button" class="export-btn" id="dictExportBtn">💾 匯出永久離線版 HTML</button>
+        </div>
+        <input type="file" id="cj3FileInput" accept=".txt,.yaml,.csv" style="display:none;" />
+        <div class="dict-preview-grid" id="dictPreviewGrid"></div>
+      </div>
+      <div id="dictationStageView" style="display:none;"></div>
+    </section>
+
+    <!-- 8. 學習成就 -->
+    <section class="tab-pane" id="tab-achieve">
+      <div class="section-title">
+        <span>🏆 小博士學習成就與進度</span>
+      </div>
+      <div id="achieveContainer"></div>
+    </section>
+  </main>
+
+  <!-- 底部虛擬倉頡鍵盤 -->
+  <section class="keyboard-dock" aria-label="倉頡虛擬鍵盤">
+    <div class="kb-row" id="kbRow1"></div>
+    <div class="kb-row" id="kbRow2"></div>
+    <div class="kb-row" id="kbRow3"></div>
+  </section>
+</div>
+
+<!-- 通用詳情彈窗 -->
+<div class="modal-backdrop" id="rootModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="rmTitle">詳情</div>
+      <button type="button" class="modal-close" data-close="rootModal">✕</button>
+    </div>
+    <div id="rmBody"></div>
+  </div>
+</div>
+
+<!-- 錯碼舉報 / 修正彈窗 -->
+<div class="modal-backdrop" id="fixModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🚩 錯碼舉報與即場修正</div>
+      <button type="button" class="modal-close" data-close="fixModal">✕</button>
+    </div>
+    <div id="fixBody"></div>
+  </div>
+</div>
+
+<!-- 隱藏 Debug / 老師面板 -->
+<div class="modal-backdrop" id="debugModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">🛠️ 老師 / Debug 檢查面板</div>
+      <button type="button" class="modal-close" data-close="debugModal">✕</button>
+    </div>
+    <div class="dbg-tabs">
+      <button type="button" class="dbg-tab active" data-dbgtab="health">🩺 自動體檢</button>
+      <button type="button" class="dbg-tab" data-dbgtab="browse">📖 字庫總覽</button>
+      <button type="button" class="dbg-tab" data-dbgtab="tools">💾 匯入匯出</button>
+    </div>
+    <div id="debugBody"></div>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- =========================================================
+     內置標準香港第三代倉頡 JSON 字典（嚴格核對自 cj3-13053.txt）
+     匯出永久離線版 HTML 時，程式會將完整 13,053 字直接寫入此處！
+     ========================================================= -->
+<script id="app-dict-data" type="application/json">
+{
+  "primary": {
+    "日": "A", "月": "B", "金": "C", "木": "D", "水": "E", "火": "F", "土": "G",
+    "竹": "H", "戈": "I", "十": "J", "大": "K", "中": "L", "一": "M", "弓": "N",
+    "人": "O", "心": "P", "手": "Q", "口": "R", "尸": "S", "廿": "T", "山": "U",
+    "女": "V", "田": "W", "難": "X", "卜": "Y",
+    "香": "HDA", "港": "ETCU", "快": "PDK", "樂": "VID", "學": "HBND", "習": "SMHA",
+    "蝴": "LIJRB", "蝶": "LIPTD", "謝": "YRHHI", "龜": "NXU", "鳳": "HNMAF", "龍": "YBYSP",
+    "辣": "YJDL", "材": "DDH", "想": "DUP", "感": "IRP",
+    "身": "HXH", "臼": "HX", "齊": "YX", "肅": "LX", "慶": "IXE", "與": "HXYC",
+    "興": "HXBC", "舉": "HCQ", "兼": "TXC", "淵": "ELXL", "姊": "VLXH", "寫": "JHXF",
+    "瘦": "KHXE", "鹿": "IXP", "兒": "HXHU", "鼠": "HXVYV", "風": "HNHLI", "飛": "NOHTO",
+    "發": "NONHE", "難": "TOG", "凸": "BSS", "凹": "SSU",
+    "曰": "A", "昌": "AA", "昍": "AA", "晶": "AAA", "明": "AB", "盟": "ABBT", "暉": "ABJJ",
+    "暈": "ABJJ", "暖": "ABME", "冒": "ABU", "晰": "ADHL", "影": "AFHHH", "顯": "AFMBC",
+    "晃": "AFMU", "時": "AGDI", "曉": "AGGU", "晌": "AHBR", "眉": "AHBU", "星": "AHQM",
+    "昨": "AHS", "昇": "AHT", "昂": "AHVL", "既": "AIMVU", "即": "AISL", "早": "AJ",
+    "昧": "AJD", "暑": "AJKA", "晏": "AJV", "映": "ALBK", "旦": "AM", "曇": "AMBI",
+    "晒": "AMCW", "旺": "AMG", "旱": "AMJ", "昊": "AMK", "曬": "AMMP", "晤": "AMMR",
+    "晨": "AMMV", "量": "AMWG", "是": "AMYO", "門": "AN", "間": "ANA", "晚": "ANAU",
+    "閒": "ANB", "閱": "ANCRU", "閉": "ANDH", "闌": "ANDWF", "闊": "ANEHR", "閨": "ANGG",
+    "閣": "ANHER", "閩": "ANLMI", "閏": "ANMG", "開": "ANMT", "閻": "ANNHX", "閃": "ANO",
+    "問": "ANR", "聞": "ANSJ", "闖": "ANSQF", "關": "ANVIT", "閘": "ANWL", "闇": "ANYTA",
+    "題": "AOMBC", "匙": "AOP", "晦": "AOWY", "易": "APHH", "昆": "APP", "晴": "AQMB",
+    "照": "ARF", "暇": "ARYE", "昭": "ASHR", "最": "ASJE", "曜": "ASMG", "暴": "ATCE",
+    "巴": "AU", "艮": "AV", "歇": "AVNO", "景": "AYRF", "暗": "AYTA",
+    "朋": "BB", "骨": "BBB", "受": "BBE", "鵬": "BBHF", "愛": "BBPE", "體": "BBTWT",
+    "亂": "BBU", "覓": "BBUU", "髓": "BBYKB", "辭": "BBYTJ", "賜": "BCAPH", "贈": "BCCWA",
+    "財": "BCDH", "贖": "BCGWC", "販": "BCHE", "敗": "BCOK", "腳": "BCRL", "脫": "BCRU",
+    "購": "BCTTB", "賺": "BCTXC", "貼": "BCYR", "賠": "BCYTR", "采": "BD", "彩": "BDHHH",
+    "肘": "BDI", "膝": "BDOE", "乳": "BDU", "胖": "BFQ", "騰": "BFQF", "勝": "BFQS",
+    "肚": "BG", "周": "BGR", "貌": "BHHAU", "脾": "BHHJ", "脈": "BHHV", "腫": "BHJG",
+    "肌": "BHN", "股": "BHNE", "豹": "BHPI", "貓": "BHTW", "臉": "BOMO", "胞": "BPRU",
+    "胸": "BPUK", "用": "BQ", "雕": "BROG", "服": "BSLE", "膠": "BSMH", "脹": "BSMV",
+    "膜": "BTAK", "臟": "BTIS", "刪": "BTLN", "目": "BU", "眼": "BUAV", "瞬": "BUBBQ",
+    "睜": "BUBSD", "盼": "BUCSH", "睡": "BUHJM", "見": "BUU", "睛": "BUQMB", "眠": "BURVP",
+    "瞳": "BUYTG", "臘": "BVVV", "腦": "BVVW", "爵": "BWLI", "丹": "BY", "腿": "BYAV",
+    "膀": "BYBS", "銀": "CAV", "鍋": "CBBR", "銅": "CBMR", "鋤": "CBMS", "鋼": "CBTU",
+    "銳": "CCRU", "鍊": "CDWF", "鎖": "CFBC", "鑄": "CGNI", "錦": "CHAB", "鋒": "CHEJ",
+    "錯": "CTA", "鐵": "CJIG", "鎮": "CJBC", "爸": "CKAU", "斧": "CKHML", "父": "CK",
+    "爺": "CKSJL", "公": "CI", "針": "CJ", "銘": "CNIR", "鍵": "CNKQ", "弟": "CNLH",
+    "鈴": "COII", "槍": "COIR", "鑰": "COMB", "鉤": "CPR", "鋁": "CRHR", "兌": "CRHU",
+    "欲": "CRNO", "卻": "CRSL", "分": "CSH", "貧": "CSHC", "盆": "CSHT", "鑑": "CSIT",
+    "鋸": "CSJR", "鎂": "CTGK", "錄": "CVNE", "鑼": "CWLG", "鐘": "CYTG", "鏡": "CYTU",
+    "楊": "DAMH", "欄": "DANW", "棍": "DAPP", "櫻": "DBCV", "棘": "DBDB", "棗": "DBDB",
+    "刺": "DBLN", "桐": "DBMR", "梯": "DCNH", "林": "DD", "森": "DDD", "村": "DDI",
+    "禁": "DDMMF", "梵": "DDHNI", "楚": "DDNYO", "棟": "DDW", "樑": "DEID", "檔": "DFBW",
+    "杜": "DG", "樹": "DGTI", "棉": "DHAB", "格": "DHER", "杉": "DHHH", "柳": "DHHL",
+    "榴": "DHHW", "株": "DHJD", "橋": "DHKB", "析": "DHML", "楓": "DHNI", "寸": "DI",
+    "植": "DJBM", "榕": "DJCR", "榨": "DJCS", "棲": "DJLV", "檳": "DJMC", "棕": "DJMF",
+    "檸": "DJPN", "棺": "DJRR", "椅": "DKMR", "整": "DKMYM", "枕": "DLBU", "桃": "DLMO",
+    "賴": "DLSHC", "樓": "DLWV", "束": "DL", "本": "DM", "極": "DMEM", "梗": "DMLK",
+    "梧": "DMMR", "柯": "DMNR", "柄": "DMOB", "標": "DMWF", "橡": "DNAO", "橘": "DNHB",
+    "桶": "DNIB", "橙": "DNOT", "槍": "DOIR", "檢": "DOMO", "梅": "DOWY", "來": "DOO",
+    "楷": "DPPA", "棒": "DQKQ", "樁": "DQKX", "椰": "DSJL", "櫃": "DSLC", "框": "DSMG",
+    "模": "DTAK", "樣": "DTGE", "棋": "DTMC", "橫": "DTMC", "樺": "DTMJ", "權": "DTRG",
+    "構": "DTTB", "槽": "DTWA", "機": "DVII", "東": "DW", "果": "WD", "校": "DYCK",
+    "杭": "DYHN", "柱": "DYG", "柿": "DYLB", "樟": "DYTJ", "核": "DYVO", "檀": "DYWM",
+    "湯": "EAMH", "澗": "EANA", "潤": "EANG", "瀾": "EANW", "混": "EAPP", "渴": "EAPV",
+    "瀑": "EATE", "濕": "EAVF", "漫": "EAWE", "滑": "EBBB", "深": "EBCD", "測": "EBCN",
+    "渾": "EBJJ", "洞": "EBMR", "浮": "EBND", "淨": "EBSD", "溪": "EBVK", "浴": "ECOR",
+    "渣": "EDAM", "湘": "EDBU", "漆": "EDOE", "桑": "EEED", "淼": "EEE", "婆": "EEV",
+    "消": "EFB", "淡": "EFF", "沙": "EFH", "法": "EGI", "準": "EGJ", "澆": "EGGU",
+    "濤": "EGNI", "泊": "EHA", "澳": "EHBK", "盪": "EHBT", "潘": "EHDW", "洛": "EHER",
+    "浩": "EHGR", "洗": "EHGU", "派": "EHHV", "溜": "EHHW", "活": "EHJR", "添": "EHKP",
+    "激": "EHSK", "淚": "EHSK", "浪": "EIAV", "滅": "EIHF", "減": "EIHR", "淺": "EII",
+    "浦": "EIJB", "洲": "EILL", "治": "EIR", "泳": "EINE", "渡": "EITE", "演": "EJMC",
+    "濱": "EJMC", "溶": "EJCR", "潮": "EJJB", "漸": "EJJL", "淒": "EJLV", "湖": "EJRB",
+    "沈": "ELBU", "沸": "ELLN", "潰": "ELMC", "津": "ELQ", "油": "ELW", "江": "EM",
+    "酒": "EMCW", "洒": "EMCW", "源": "EMHF", "鴻": "EMHF", "河": "EMNR", "潛": "EMUA",
+    "漂": "EMWF", "潭": "EMWJ", "湧": "ENBS", "沒": "ENE", "溺": "ENMM", "潑": "ENOE",
+    "澄": "ENOT", "漲": "ENSV", "涵": "ENUE", "漁": "ENWF", "盜": "EOBT", "淮": "EOG",
+    "滄": "EOIR", "涂": "EOMD", "汽": "EOMN", "洽": "EOMR", "海": "EOWY", "池": "EPD",
+    "泡": "EPRU", "浙": "EQHL", "清": "EQMB", "況": "ERHU", "澡": "ERRD", "沼": "ESHR",
+    "澀": "ESIM", "濫": "ESIT", "漏": "ESMB", "浸": "ESME", "濯": "ESMG", "渠": "ESD",
+    "泥": "ESP", "漠": "ETAK", "洪": "ETC", "溢": "ETCT", "滿": "ETLB", "漢": "ETLO",
+    "瀟": "ETLX", "洋": "ETQ", "灌": "ETRG", "溝": "ETTB", "滋": "ETVI", "濃": "ETWV",
+    "灣": "EVFN", "溫": "EWOT", "流": "EYIU", "滴": "EYCB", "滾": "EYCV", "涉": "EYLH",
+    "液": "EYOK", "涼": "EYRF", "游": "EYSD", "漩": "EYSO", "潼": "EYTG", "漳": "EYTJ",
+    "濟": "EYX", "爛": "FANW", "爆": "FATE", "燃": "FBKF", "尚": "FBR", "賞": "FBRBC",
+    "堂": "FBRG", "常": "FBRLB", "嘗": "FBRPA", "掌": "FBRQ", "當": "FBRW", "黨": "FBRWF",
+    "糧": "FDAMG", "粉": "FDCSH", "糖": "FDILR", "粽": "FDJMF", "糊": "FDJRB", "精": "FDQMB",
+    "糕": "FDTGF", "糟": "FDTWA", "粒": "FDYT", "米": "FD", "炎": "FF", "焱": "FFF",
+    "榮": "FFBD", "熒": "FFBF", "鶯": "FFBHF", "勞": "FFBKS", "螢": "FFBLI", "瑩": "FFBMG",
+    "營": "FFBRR", "燒": "FGGU", "省": "FHBU", "烽": "FHEJ", "少": "FH", "尖": "FK",
+    "類": "FKMBC", "幣": "FKLB", "弊": "FKT", "煩": "FMBC", "煙": "FMWG", "光": "FMU",
+    "煥": "FNBK", "焰": "FNHX", "燈": "FNOT", "炮": "FPRU", "半": "FQ", "判": "FQLN",
+    "鄰": "FQNL", "拳": "FQQ", "券": "FQSH", "卷": "FQSU", "燥": "FRRD", "照": "ARF",
+    "煤": "FTMD", "燁": "FTMJ", "耀": "FUSMG", "爍": "FVID", "燭": "FWLI", "燉": "FYDK",
+    "燦": "FYED", "爐": "FYPT", "場": "GAMH", "堤": "GAMO", "塌": "GASM", "塚": "GBMO",
+    "壹": "GBMT", "壺": "GBLM", "赫": "GCGLC", "增": "GCWA", "坡": "GDHE", "寺": "GDI",
+    "聲": "GESJ", "堯": "GGGU", "墻": "GGOW", "圭": "GG", "垚": "GGG", "封": "GGDI",
+    "塢": "GHRF", "城": "GIHS", "培": "GYTR", "塘": "GILR", "埃": "GIOK", "域": "GIRM",
+    "去": "GI", "勢": "GIKS", "劫": "GIKS", "填": "GJBC", "堵": "GJKA", "執": "GJKNI",
+    "報": "GJSLE", "墳": "GJTC", "幸": "GTJ", "赤": "GLNC", "坤": "GLWL", "垣": "GMAM",
+    "壩": "GMBB", "坪": "GMFJ", "坯": "GMFM", "涯": "GMGG", "殼": "GNHNE", "壽": "GNMI",
+    "趕": "GOAMJ", "趙": "GOFB", "越": "GOIV", "起": "GORU", "超": "GOSHR", "趣": "GOSJE",
+    "走": "GYO", "地": "GPD", "均": "GPIM", "吉": "GR", "臺": "GRBG", "喜": "GRTR",
+    "嘉": "GRTR", "喪": "GRRV", "掃": "QSMB", "鼓": "GTJE", "堪": "GTMV", "塔": "GTOR",
+    "彭": "GTHHH", "凱": "UTHN", "埋": "GWG", "賣": "GWLC", "坑": "GYHN", "坊": "GYHS",
+    "址": "GYLM", "墟": "GYPM", "壞": "GYWV", "壇": "GYWM", "境": "GYTU",
+    "白": "HA", "泉": "HAE", "皇": "HAMG", "的": "HAPI", "簡": "HANA", "鳥": "HAYF",
+    "島": "HAYU", "覺": "HBBUU", "制": "HBLN", "學": "HBND", "向": "HBR", "血": "HBT",
+    "自": "HBU", "算": "HBUT", "舟": "HBYI", "劉": "HCLN", "禾": "HD", "香": "HDA",
+    "秋": "HDF", "秒": "HDFH", "私": "HDI", "科": "HDYJ", "利": "HDLN", "和": "HDR",
+    "禿": "HDHU", "委": "HDV", "番": "HDW", "稱": "HDBGB", "稻": "HDBHX", "穩": "HDBMP",
+    "稅": "HDCRU", "種": "HDHJG", "稿": "HDYRB", "積": "HDQMC", "程": "HDRHG", "穫": "HDTOE",
+    "釋": "HDWLJ", "各": "HER", "冬": "HEY", "乎": "HFD", "愁": "HFP", "告": "HGR",
+    "先": "HGHU", "丟": "HGI", "等": "HGDI", "動": "HGKS", "顧": "HGMBC", "靠": "HGRLY",
+    "射": "HHDI", "躲": "HHHND", "笑": "HHK", "須": "HHMBC", "黎": "HHOE", "篇": "HHSB",
+    "卵": "HHSLI", "鬼": "HI", "鵝": "HIHAF", "乏": "HINO", "簾": "HITC", "魅": "HIJD",
+    "千": "HJ", "盾": "HJBU", "朱": "HJD", "段": "HJHNE", "舌": "HJR", "管": "HJRR",
+    "垂": "HJTM", "重": "HJWG", "夭": "HK", "吞": "HKR", "喬": "HKRBR", "質": "HLBUC",
+    "欣": "HLNO", "爪": "HLO", "筆": "HLQ", "笛": "HLW", "斤": "HML", "后": "HMR",
+    "斥": "HMY", "築": "HMND", "郵": "HMNL", "歸": "HMSMB", "幾": "VIHI", "凡": "HNI",
+    "朵": "HND", "梨": "HND", "風": "HNHLI", "鳳": "HNMAF", "第": "HNLH", "制": "HBLN",
+    "八": "HO", "得": "HOAMI", "爬": "HOAU", "很": "HOAV", "彼": "HODHE", "符": "HODI",
+    "衛": "HODQN", "待": "HOGDI", "街": "HOGGN", "徒": "HOGYO", "循": "HOHJU", "役": "HOHNE",
+    "術": "HOICN", "德": "HOJWP", "律": "HOLQ", "答": "HOMR", "行": "HOMMN", "衙": "HOMRN",
+    "徑": "HOMVM", "征": "HOMYM", "復": "HOOAE", "徐": "HOOMD", "御": "HOOML", "從": "HOOOO",
+    "微": "HOOUK", "後": "HOVIE", "往": "HOYG", "印": "HPSL", "牛": "HQ", "看": "HQBU",
+    "特": "HQGDI", "牲": "HQHQM", "我": "HQI", "生": "HQM", "失": "HQO", "牧": "HQOK",
+    "物": "HQPHH", "犧": "HQTGS", "毛": "HQU", "帥": "HRLB", "刮": "HRLN", "師": "HRMLB",
+    "啟": "HROK", "甜": "HRTM", "烏": "HRYF", "戶": "HS", "乍": "HS", "肩": "HSB",
+    "扁": "HSBT", "所": "HSHML", "殷": "HSHNE", "籃": "HSIT", "雇": "HSOG", "扇": "HSSMM",
+    "房": "HSYHS", "升": "HT", "箭": "HTBN", "贊": "HUBUC", "臭": "HUIK", "息": "HUP",
+    "鼻": "HUWML", "魏": "HVHI", "系": "HVIF", "瓜": "HVIO", "氏": "HVP", "翻": "HWSMM",
+    "臼": "HX", "興": "HXBC", "身": "HXH", "兒": "HXHU", "輿": "HXJC", "與": "HXYC",
+    "船": "HYCR", "般": "HYHNE", "航": "HYYHN", "良": "IAV", "魔": "IDHI", "磨": "IDMR",
+    "救": "IEOK", "社": "IFG", "祖": "IFBM", "視": "IFBUU", "祈": "IFHML", "神": "IFLWL",
+    "福": "IFMRW", "祝": "IFRHU", "禪": "IFRRJ", "祥": "IFTQ", "禮": "IFTWT", "祿": "IFVNE",
+    "鷹": "IGHAF", "廚": "IGTI", "咸": "IHMR", "威": "IHMV", "底": "IHPM", "成": "IHS",
+    "允": "IHU", "戚": "IHYMF", "朗": "IIB", "參": "IIIH", "郎": "IINL", "腐": "IIOBO",
+    "鹿": "IXP", "麻": "IJCC", "廟": "IJJB", "庫": "IJWJ", "犬": "IK", "為": "IKNF",
+    "尤": "IKU", "庸": "ILB", "康": "ILE", "州": "ILIL", "唐": "ILR", "冰": "IME",
+    "凍": "IMDW", "凌": "IMGCE", "冶": "IMIR", "次": "IMNO", "准": "IMOG", "冷": "IMOII",
+    "凝": "IMPKO", "惑": "IMP", "永": "INE", "序": "ININ", "庭": "INKG", "之": "INO",
+    "廢": "INOE", "資": "IOBUC", "府": "IODI", "瓷": "IOMVN", "座": "IOOG", "姿": "IOV",
+    "熊": "IPF", "塵": "IPG", "式": "IPM", "庇": "IPP", "感": "IRP", "台": "IR",
+    "盛": "ISBT", "廳": "ISGP", "敷": "ISOK", "戒": "IT", "度": "ITE", "庶": "ITF",
+    "席": "ITLB", "廣": "ITMC", "廉": "ITXC", "店": "IYR", "都": "JANL", "宴": "JAV",
+    "宜": "JBM", "真": "JBMC", "直": "JBMM", "察": "JBOF", "南": "JBTJ", "索": "JBVIF",
+    "穴": "JC", "窩": "JCBBR", "竇": "JCGWC", "竊": "JCHDB", "窮": "JCHHN", "窄": "JCHS",
+    "窗": "JCHWK", "突": "JCIK", "究": "JCKN", "空": "JCM", "顛": "JCMBC", "穿": "JCMVH",
+    "容": "JCOR", "窟": "JCSUU", "窯": "JCTGF", "未": "JD", "宋": "JD", "守": "JDI",
+    "勃": "JDKS", "教": "JDOK", "支": "JE", "擊": "JEQ", "翅": "JESMM", "繫": "JEVIF",
+    "宵": "JFB", "審": "JHDW", "客": "JHER", "宅": "JHP", "牢": "JHQ", "寫": "JHXF",
+    "博": "JIBI", "專": "JIDI", "載": "JIJWJ", "截": "JIOG", "惠": "JIP", "戴": "JIWTC",
+    "裁": "JIYHV", "朝": "JJB", "韓": "JJDMQ", "轎": "JJHKB", "斬": "JJHML", "輔": "JJIJB",
+    "轉": "JJJII", "轟": "JJJJJ", "轄": "JJJQR", "軌": "JJKN", "軸": "JJLW", "軒": "JJMJ",
+    "輛": "JJMLB", "輕": "JJMVM", "軟": "JJNO", "輪": "JJOMB", "幹": "JJOMJ", "輸": "JJOMN",
+    "乾": "JJON", "翰": "JJOSM", "輯": "JJRSJ", "較": "JJYCK", "丈": "JK", "者": "JKA",
+    "宏": "JKI", "寄": "JKMR", "孝": "JKND", "老": "JKP", "協": "JKSS", "考": "JKYS",
+    "暫": "JLA", "吏": "JLK", "事": "JLLN", "妻": "JLV", "宙": "JLW", "士": "JM",
+    "宣": "JMAM", "寡": "JMCH", "宇": "JMD", "賓": "JMHC", "室": "JMIG", "宗": "JMMF",
+    "完": "JMMU", "富": "JMRW", "家": "JMSO", "寶": "JMUC", "定": "JMYO", "字": "JND",
+    "麵": "JNMWL", "宿": "JOMA", "麥": "JONI", "寧": "JPBN", "密": "JPHU", "憲": "JQMP",
+    "害": "JQMR", "古": "JR", "胡": "JRB", "宮": "JRHR", "克": "JRHU", "割": "JRLN",
+    "官": "JRLR", "額": "JRMBC", "故": "JROK", "辜": "JRYTJ", "宦": "JSLL", "賽": "JTCC",
+    "寨": "JTCD", "塞": "JTCG", "寒": "JTCY", "七": "JU", "安": "JV", "案": "JVD",
+    "寢": "JVME", "車": "JWJ", "實": "JWJC", "寓": "JWLB", "寵": "JYBP", "寂": "JYFE",
+    "宰": "JYTJ", "有": "KB", "殺": "KCHNE", "友": "KE", "灰": "KF", "奎": "KGG",
+    "狗": "KHPR", "狂": "KHMG", "狐": "KHHVO", "狠": "KHAV", "狼": "KHIAV", "猛": "KHNDT",
+    "猜": "KHQMB", "猶": "KHTCW", "獲": "KHTOE", "獵": "KHVVV", "狸": "KHWG", "獨": "KHWLI",
+    "疫": "KHNE", "瘋": "KHNI", "瘦": "KHXE", "太": "KI", "雄": "KIOG", "奢": "KJKA",
+    "奔": "KJT", "爽": "KKKK", "希": "KKLB", "布": "KLB", "在": "KLG", "存": "KLND",
+    "左": "KM", "奈": "KMMF", "夸": "KMMS", "奇": "KMNR", "病": "KMOB", "痛": "KNIB",
+    "九": "KN", "丸": "KNI", "鳩": "KNHAF", "奪": "KOGI", "奮": "KOGW", "疾": "KOK",
+    "痴": "KOKR", "夾": "KOO", "帶": "KPBLB", "癡": "KPKO", "右": "KR", "賀": "KRBUC",
+    "架": "KRD", "駕": "KRSQF", "力": "KS", "脅": "KSKSB", "加": "KSR", "套": "KSMI",
+    "巾": "LB", "帽": "LBABU", "帕": "LBHA", "帆": "LBHNI", "幅": "LBMRW", "帳": "LBSMV",
+    "帖": "LBYR", "被": "LDHE", "書": "LGA", "晝": "LGAM", "畫": "LGWM", "衫": "LHHH",
+    "褲": "LIJJ", "補": "LIJB", "蟲": "LILII", "蝶": "LIPTD", "蝴": "LIJRB", "蜂": "LIHEJ",
+    "蛇": "LIJP", "蛙": "LIGG", "蚊": "LIYK", "螞": "LISQF", "蟻": "LITGI", "蟬": "LIRRJ",
+    "蠅": "LIRXU", "蝦": "LIRYE", "蟹": "NQLMI", "史": "LK", "央": "LBK", "川": "LLL",
+    "順": "LLLC", "片": "LLML", "版": "LLHE", "牌": "LLHHJ", "弗": "LLN", "患": "LLP",
+    "袖": "LLW", "貴": "LMBUC", "盡": "LMFBT", "虫": "LMI", "北": "LMP", "兆": "LMUO",
+    "非": "LMYYY", "鬥": "LN", "費": "LNBUC", "鬧": "LNYLB", "複": "LOAE", "忠": "LP",
+    "背": "LPB", "初": "LSH", "裙": "LSKR", "肅": "LX", "由": "LW", "甲": "WL",
+    "申": "LWL", "裡": "LWG", "百": "MA", "厭": "MABK", "厚": "MAND", "耐": "MBDI",
+    "霜": "MBDBU", "霖": "MBDD", "而": "MBLL", "融": "MBLMI", "需": "MBMBL", "雲": "MBMMI",
+    "震": "MBMMV", "霧": "MBNHS", "霍": "MBOG", "零": "MBOII", "露": "MBRMR", "靈": "MBRRM",
+    "霞": "MBRYE", "雪": "MBSM", "霸": "MBTJB", "頁": "MBUC", "貢": "MBUC", "雷": "MBW",
+    "電": "MBWU", "西": "MCW", "酉": "MCWM", "五": "MDM", "歷": "MDYLM", "不": "MF",
+    "爾": "MFBK", "盃": "MFBT", "飄": "MFHNI", "願": "MFMBC", "歪": "MFMYM", "平": "MFJ",
+    "否": "MFR", "王": "MG", "玉": "MGI", "現": "MGBUU", "玻": "MGDHE", "珠": "MGHJD",
+    "球": "MGIJE", "班": "MGILG", "玩": "MGMMU", "珍": "MGOHH", "琴": "MGOIN", "瑪": "MGSQF",
+    "環": "MGWLV", "理": "MGWG", "原": "MHAF", "鴉": "MHHAF", "雅": "MHOG", "至": "MIG",
+    "魂": "MIHI", "晉": "MIIA", "干": "MJ", "敢": "MJOK", "天": "MK", "壓": "MKG",
+    "功": "MKS", "兩": "MLBO", "雨": "MLBY", "亞": "MLLM", "工": "MLM", "更": "MLWK",
+    "麗": "MMBBP", "項": "MMBC", "示": "MMF", "三": "MMM", "頸": "MMMBC", "辰": "MMMV",
+    "政": "MMOK", "惡": "MMP", "吾": "MMR", "元": "MMU", "巧": "MMVS", "丁": "MN",
+    "烈": "MNF", "型": "MNG", "殊": "MNHJD", "殘": "MNII", "列": "MNLN", "頂": "MNMBC",
+    "死": "MNP", "可": "MNR", "裂": "MNYHV", "丙": "MOB", "攻": "MOK", "巫": "MOO",
+    "雁": "MOOG", "豬": "MOJKA", "武": "MPYLM", "石": "MR", "破": "MRDHE", "砂": "MRFH",
+    "碑": "MRHHJ", "礦": "MRITC", "磚": "MRJII", "碗": "MRJNU", "硬": "MRMLK", "磊": "MRMRR",
+    "研": "MRMT", "歌": "MRNO", "確": "MROBG", "砲": "MRPRU", "碼": "MRSQF", "磁": "MRTVI",
+    "豆": "MRT", "形": "MTHHH", "刑": "MTLN", "頭": "MTMBC", "厲": "MTWB", "夏": "MUHE",
+    "頑": "MUMBC", "牙": "MVDH", "辱": "MVDI", "瓦": "MVNI", "互": "MVNM", "唇": "MVR",
+    "醒": "MWAHM", "栗": "MWD", "酷": "MWHGR", "醜": "MWHI", "覆": "MWHOE", "酸": "MWICE",
+    "酬": "MWILL", "醉": "MWYOJ", "配": "MWSU", "要": "MWV", "面": "MWYL", "下": "MY",
+    "正": "MYLM", "色": "NAU", "角": "NBG", "勇": "NBKS", "解": "NBSHQ", "負": "NBUC",
+    "觸": "NBWLI", "子": "ND", "孟": "NDBT", "孫": "NDHVF", "孤": "NDHVO", "孩": "NDYVO",
+    "孔": "NDU", "承": "NNQO", "粥": "NFDN", "魚": "NWF", "魯": "NWFA", "鮮": "NFTQ",
+    "鯉": "NFWG", "鯨": "NFYRF", "柔": "NHD", "及": "NHE", "乃": "NHS", "強": "NILI",
+    "矛": "NINH", "多": "NINI", "予": "NINN", "名": "NIR", "外": "NIY", "廷": "NKHG",
+    "延": "NKHYM", "建": "NKLQ", "引": "NL", "陽": "NLAMH", "限": "NLAV", "阻": "NLBM",
+    "隱": "NLBMP", "際": "NLBOF", "陳": "NLDW", "陵": "NLGCE", "陸": "NLGCG", "降": "NLHEQ",
+    "院": "NLJMU", "陣": "NLJWJ", "阿": "NLMNR", "隔": "NLMRB", "陷": "NLNHX", "附": "NLODI",
+    "陰": "NLOII", "除": "NLOMD", "險": "NLOMO", "陶": "NLPOU", "階": "NLPPA", "隊": "NLTPO",
+    "隨": "NLYKB", "障": "NLYTJ", "陪": "NLYTR", "弱": "NMNIM", "危": "NMSU", "疏": "NMYIU",
+    "了": "NN", "預": "NNMBC", "豫": "NNNAO", "夠": "NNPR", "欠": "NO", "久": "NO",
+    "蛋": "NOLMI", "登": "NOMRT", "發": "NONHE", "飛": "NOHTO", "彈": "NRRJ", "盈": "NSBT",
+    "張": "NSMV", "孕": "NSND", "急": "NSP", "乙": "NU", "函": "NUE", "兔": "NUI",
+    "勉": "NUCKS", "怨": "NUP", "龜": "NXU", "弦": "NYVI", "但": "OAM", "們": "OAN",
+    "側": "OBCN", "肉": "OBO", "俗": "OCOR", "份": "OCSH", "僧": "OCWA", "休": "OD",
+    "付": "ODI", "体": "ODM", "敘": "ODOK", "斜": "ODYJ", "伙": "OF", "償": "OFBC",
+    "伴": "OFQ", "倦": "OFQU", "仕": "OG", "集": "OGD", "雙": "OGE", "焦": "OGF",
+    "佳": "OGG", "售": "OGR", "傲": "OGSK", "入": "OH", "伯": "OHA", "任": "OHG",
+    "仰": "OHVL", "作": "OHS", "低": "OHPM", "俄": "OHQI", "偏": "OHSB", "係": "OHVF",
+    "伐": "OI", "倉": "OIAR", "食": "OIAV", "飯": "OIHE", "飢": "OIHN", "餓": "OIHQI",
+    "館": "OIJRR", "偽": "OIKF", "今": "OIN", "貪": "OINC", "令": "OINI", "飲": "OINO",
+    "念": "OINP", "含": "OINR", "代": "OIP", "飽": "OIPRU", "餅": "OITT", "值": "OJBM",
+    "傳": "OJII", "仗": "OJK", "使": "OJLK", "做": "OJRK", "矢": "OK", "短": "OKMRT",
+    "知": "OKR", "仲": "OL", "介": "OLL", "佛": "OLLN", "候": "OLNK", "條": "OLOD",
+    "修": "OLOH", "伸": "OLWL", "優": "OMBE", "愈": "OMBP", "余": "OMD", "全": "OMG",
+    "倒": "OMGN", "舍": "OMJR", "倆": "OMLB", "便": "OMLK", "仁": "OMM", "例": "OMNN",
+    "何": "OMNR", "合": "OMR", "命": "OMRL", "拿": "OMRQ", "盒": "OMRT", "岳": "OMU",
+    "會": "OMWA", "價": "OMWC", "像": "ONAO", "你": "ONF", "氣": "ONFD", "仍": "ONHS",
+    "健": "ONKQ", "傷": "OOAH", "坐": "OOG", "倫": "OOMB", "偷": "OOMN", "儉": "OOMO",
+    "傘": "OOOJ", "侮": "OOWY", "化": "OP", "貨": "OPBUC", "貸": "OPBUC", "他": "OPD",
+    "傾": "OPMC", "袋": "OPYHV", "年": "OQ", "倩": "OQMB", "債": "OQMC", "智": "ORA",
+    "保": "ORD", "創": "ORLN", "假": "ORYE", "促": "ORYO", "侵": "OSME", "似": "OVIO",
+    "個": "OWJR", "偶": "OWLB", "每": "OWYI", "住": "OYG", "仿": "OYHS", "依": "OYHV",
+    "企": "OYLM", "信": "OYMR", "敏": "OYOK", "儲": "OYRA", "停": "OYRN", "位": "OYT",
+    "倍": "OYTR", "億": "OYTP", "心": "P", "恨": "PAV", "慢": "PAWE", "悅": "PCRU",
+    "也": "PD", "快": "PDK", "懶": "PDLC", "怪": "PEG", "憐": "PFDQ", "慌": "PFMU",
+    "怕": "PHA", "必": "PH", "勿": "PHH", "愧": "PHI", "忽": "PHP", "性": "PHQM",
+    "慘": "PIIH", "憾": "PIRP", "慎": "PJBC", "慚": "PJJL", "慣": "PWJC", "恢": "PKF",
+    "怖": "PKLB", "惰": "PKMB", "疑": "PKNIO", "恒": "PMAM", "恆": "PMBM", "悟": "PMMR",
+    "憐": "PFDQ", "悔": "POWY", "比": "PP", "皆": "PPHA", "情": "PQMB", "句": "PR",
+    "包": "PRU", "切": "PSH", "惜": "PTA", "懂": "PTHG", "懷": "PYWV", "忙": "PYV",
+    "手": "Q", "揚": "QAMH", "提": "QAMO", "攔": "QANW", "揭": "QAPV", "把": "QAU",
+    "靜": "QBBSD", "探": "QBCD", "揮": "QBJJ", "搖": "QBOU", "掙": "QBSD", "扮": "QCSH",
+    "披": "QDHE", "耕": "QDTT", "揀": "QDWF", "掃": "QSMB", "撈": "QFFS", "捲": "QFQU",
+    "持": "QGDI", "掛": "QGGY", "拍": "QHA", "播": "QHDW", "折": "QHML", "拆": "QHMY",
+    "投": "QHNE", "抓": "QHLO", "找": "QI", "捕": "QIJB", "拔": "QIKK", "抬": "QIR",
+    "擴": "QITC", "擦": "QJBF", "控": "QJCM", "挖": "QJCN", "技": "QJE", "捷": "QJLO",
+    "按": "QJV", "春": "QKA", "泰": "QKE", "奏": "QKHK", "掩": "QKLU", "奉": "QKQ",
+    "哲": "QLR", "抽": "QLW", "排": "QLMY", "挑": "QLMO", "青": "QMB", "責": "QMBUC",
+    "打": "QMN", "拓": "QMR", "振": "QMMV", "素": "QMVIF", "毒": "QMWYI", "換": "QNBK",
+    "擔": "QNCR", "夫": "QO", "替": "QOA", "推": "QOG", "規": "QOBUU", "搶": "QOIR",
+    "撿": "QOMO", "拾": "QOMR", "捨": "QOMR", "拖": "QOPD", "撫": "QOTF", "指": "QPA",
+    "批": "QPP", "抱": "QPRU", "扶": "QQO", "扣": "QR", "損": "QRBC", "操": "QRRD",
+    "捉": "QRYO", "招": "QSHR", "攝": "QSJJ", "握": "QSMG", "據": "QYPO", "摸": "QTAK",
+    "撒": "QTBK", "撕": "QTCL", "撲": "QTCO", "搭": "QTOR", "護": "YRTOE", "描": "QTW",
+    "擺": "QWLP", "掉": "QYAJ", "抗": "QYHN", "接": "QYTV", "擁": "QYVG", "拉": "QYT",
+    "口": "R", "唱": "RAA", "喝": "RAPV", "吧": "RAU", "員": "RBUC", "只": "RC",
+    "呆": "RD", "咪": "RFD", "吵": "RFH", "吐": "RG", "哇": "RGG", "嚇": "RGCC",
+    "鳴": "RHAF", "呼": "RHFD", "呈": "RHG", "兄": "RHU", "味": "RJD", "戰": "RJI",
+    "嘲": "RJJB", "喧": "RJMM", "噴": "RJTC", "另": "RKS", "咖": "RKSR", "吊": "RLB",
+    "啡": "RLMY", "跟": "RMAV", "踩": "RMBD", "路": "RMHER", "跳": "RMLMO", "跑": "RMPRU",
+    "距": "RMSS", "躍": "RMSMG", "踏": "RMEA", "踢": "RMAPH", "吹": "RNO", "吸": "RNHE",
+    "啊": "RNLR", "唯": "ROG", "吟": "ROIN", "哈": "ROMR", "吃": "RON", "喉": "RONK",
+    "吻": "RPHH", "吃": "RON", "啦": "RQYT", "哭": "RRIK", "獸": "RRIK", "器": "RRIKR",
+    "嚴": "RRMMK", "品": "RRR", "單": "RRWJ", "別": "RSLN", "嗎": "RSQF", "哪": "RSQL",
+    "嘔": "RSRR", "號": "RSYPU", "嘆": "RTLO", "嘩": "RTMJ", "吳": "RVNK", "民": "RVP",
+    "喂": "RWMV", "哩": "RWG", "足": "RYO", "嘴": "RYPB", "響": "VLYTA", "尸": "S",
+    "刷": "SBLN", "殿": "SCHNE", "層": "SCWA", "尿": "SE", "腎": "SEB", "賢": "SEBUC",
+    "醫": "SEMCW", "聚": "SEOOO", "緊": "SEVIF", "馳": "SFPD", "馴": "SFLLL", "駁": "SFKK",
+    "駐": "SFYG", "駕": "KRSQF", "駛": "SFLK", "駝": "SFJP", "騎": "SFKMR", "騙": "SFHSB",
+    "騷": "SFEII", "驅": "SFSRR", "驕": "SFHKB", "驚": "TKSQF", "驗": "SFOMO", "馬": "SQSF",
+    "聽": "SGJWP", "刀": "SH", "刃": "SHI", "召": "SHR", "髮": "SHIKK", "鬆": "SHDCI",
+    "履": "SHOE", "尾": "SHQU", "監": "SIBT", "忍": "SIP", "慰": "SIP", "耳": "SJ",
+    "臂": "SJB", "壁": "SJG", "聊": "SJHHL", "聰": "SJHWP", "屠": "SJKA", "聘": "SJLWS",
+    "璧": "SJMGI", "耶": "SJNL", "恥": "SJP", "居": "SJR", "聯": "SJVIT", "職": "SJYIA",
+    "君": "SKR", "臣": "SLSL", "臥": "SLO", "臨": "SLORR", "習": "SMHA", "屋": "SMIG",
+    "尋": "SMMRI", "羽": "SMSIM", "翼": "SMWTC", "翠": "SMYOJ", "長": "SMV", "司": "SMR",
+    "尺": "SO", "尼": "SP", "那": "SQNL", "聖": "SRHG", "區": "SRRR", "群": "SRTQ",
+    "巨": "SS", "局": "SSR", "凹": "SSU", "屏": "STT", "展": "STV", "己": "SU",
+    "已": "SU", "屆": "SUG", "改": "SUOK", "屈": "SUU", "鹽": "SWBT", "覽": "SWBUU",
+    "屬": "SYYI", "廿": "T", "昔": "TA", "萌": "TAB", "草": "TAJ", "莫": "TAK",
+    "暮": "TAKA", "幕": "TAKB", "墓": "TAKG", "慕": "TAKP", "募": "TAKS", "蘭": "TANW",
+    "葛": "TAPV", "典": "TBC", "菜": "TBD", "塑": "TBG", "前": "TBLN", "剪": "TBNH",
+    "煎": "TBNF", "蒙": "TBMO", "散": "TBOK", "共": "TC", "普": "TCA", "期": "TCB",
+    "基": "TCG", "斯": "TCHML", "欺": "TCNO", "恭": "TCP", "巷": "TCRU", "芬": "TCSH",
+    "業": "TCTD", "叢": "TCTE", "茶": "TOD", "落": "TEHR", "薄": "TEII", "萍": "TEMJ",
+    "藻": "TERD", "范": "TESU", "茫": "TEYV", "羊": "TQ", "差": "TQM", "美": "TGK",
+    "羔": "TGF", "蓋": "TGIT", "善": "TGTR", "義": "TGHQI", "養": "TOIAV", "首": "THBU",
+    "董": "THJG", "苦": "TJR", "著": "TJKA", "鞋": "TJGG", "鞭": "TJOMK", "靴": "TJOP",
+    "若": "TKR", "英": "TLBK", "菲": "TLMY", "燕": "TLPF", "甘": "TM", "某": "TMD",
+    "其": "TMMC", "甚": "TMMV", "華": "TMTJ", "黃": "TMWC", "薑": "TMWM", "蘇": "TNFD",
+    "茅": "TNIH", "葵": "TNOK", "蕉": "TOGF", "蒼": "TOIR", "荷": "TOMR", "難": "TOG",
+    "花": "TOP", "菊": "TPFD", "葡": "TPIB", "萄": "TPOU", "葉": "TPTD", "尊": "TWDI",
+    "萬": "TWLB", "夢": "TWLN", "農": "TWMMV", "苗": "TW", "曲": "TW", "兼": "TXC",
+    "蓮": "TYJJ", "藍": "TSIT", "藥": "TVID", "慈": "TVIP", "莊": "TVMG", "藝": "TGII",
+    "山": "U", "崩": "UBB", "崗": "UBTU", "崇": "UJMF", "豐": "UJMRT", "兇": "UKHU",
+    "峽": "UKOO", "岸": "UMMJ", "岩": "UMR", "豈": "UMRT", "崔": "UOG", "嶺": "UOIC",
+    "崙": "UOMB", "巖": "URRK", "出": "UU", "幽": "UVII", "女": "V", "奴": "VE",
+    "努": "VEKS", "怒": "VEP", "紅": "VFM", "約": "VFPI", "級": "VFNHE", "紀": "VFSU",
+    "純": "VFPU", "紙": "VFHVP", "紛": "VFCSH", "素": "QMVIF", "細": "VFW", "組": "VFBM",
+    "終": "VFHEY", "結": "VFGR", "絕": "VFSHU", "給": "VFOMR", "統": "VFYIU", "絲": "VFVIF",
+    "經": "VFMVM", "綠": "VFVNE", "維": "VFOG", "網": "VFBTV", "緊": "SEVIF", "線": "VFHAE",
+    "練": "VFDWF", "編": "VFHSB", "緩": "VFBME", "緣": "VFVNO", "縣": "BFHVF", "縫": "VFYHJ",
+    "縮": "VFJOA", "績": "VFQMC", "總": "VFHWP", "織": "VFYIA", "繞": "VFGGU", "繩": "VFRXU",
+    "繪": "VFOMA", "繼": "VFVVI", "續": "VFGWC", "好": "VND", "如": "VR", "媽": "VSQF",
+    "妹": "VJD", "妻": "JLV", "姐": "VBM", "姑": "VJR", "姓": "VHQM", "委": "HDV",
+    "始": "VIR", "威": "IHMV", "娘": "VIAV", "婚": "VHPA", "婦": "VSMB", "婆": "EEV",
+    "嫩": "VDLK", "嫌": "VTXC", "妙": "VFH", "妝": "VMV", "妖": "VHK", "妒": "VHS",
+    "田": "W", "胃": "WB", "愚": "WBP", "四": "WC", "果": "WD", "圍": "WDMQ",
+    "默": "WFIK", "圈": "WFQU", "點": "WFYR", "里": "WG", "墨": "WGFG", "黑": "WGF",
+    "野": "WGNIN", "園": "WGRV", "略": "WHER", "國": "WIRM", "貫": "WJBUC", "團": "WJII",
+    "固": "WJR", "因": "WK", "恩": "WKP", "男": "WKS", "甲": "WL", "買": "WLBUC",
+    "罷": "WLIBP", "置": "WLJBM", "署": "WLJKA", "罪": "WLLMY", "眾": "WLOOO", "蜀": "WLPLI",
+    "罵": "WLSQF", "羅": "WLVFG", "罰": "WLYRN", "界": "WOLL", "思": "WP", "回": "WR",
+    "圓": "WRBC", "圖": "WRYW", "累": "WVIF", "母": "WYI", "卜": "Y", "桌": "YAD",
+    "卓": "YAJ", "退": "YAV", "過": "YBBR", "週": "YBGR", "望": "YBHG", "運": "YBJJ",
+    "帝": "YBLB", "離": "YBOG", "敵": "YBOK", "遙": "YBOU", "貞": "YBUC", "敲": "YBYE",
+    "旁": "YBYHS", "龍": "YBYSP", "六": "YC", "商": "YCBR", "交": "YCK", "親": "YDBUU",
+    "新": "YDHML", "速": "YDL", "違": "YDMQ", "郭": "YDNL", "雜": "YDOG", "敦": "YDOK",
+    "督": "YEBU", "餐": "YEOIV", "迷": "YFD", "叔": "YFE", "就": "YFIKU", "主": "YG",
+    "遠": "YGRV", "達": "YGTQ", "迫": "YHA", "透": "YHDS", "返": "YHE", "逢": "YHEJ",
+    "造": "YHGR", "產": "YHHQM", "適": "YYCB", "近": "YHML", "追": "YHRR", "方": "YHS",
+    "遍": "YHSB", "邊": "YHUS", "衣": "YHV", "迎": "YHVL", "育": "YIB", "充": "YIHU",
+    "述": "YIJC", "率": "YIOJ", "棄": "YITD", "遮": "YITF", "斗": "YJ", "辣": "YJDL",
+    "彰": "YJHHH", "辦": "YJKSJ", "辨": "YJILJ", "辯": "YJYRJ", "連": "YJWJ", "文": "YK",
+    "遼": "YKCF", "郊": "YKNL", "效": "YKOK", "市": "YLB", "逮": "YLE", "止": "YLM",
+    "遺": "YLMC", "步": "YLMH", "逃": "YLMO", "遣": "YLMR", "亦": "YLNC", "上": "YM",
+    "肯": "YMB", "歲": "YMIHH", "言": "YMMR", "此": "YMP", "雌": "YMPOG", "逗": "YMRT",
+    "逼": "YMRW", "逐": "YMSO", "齒": "YMUOO", "遷": "YMWU", "卡": "YMY", "遜": "YNDF",
+    "通": "YNIB", "迅": "YNJ", "逸": "YNUI", "進": "YOG", "毅": "YOHNE", "刻": "YOLN",
+    "劇": "YOLN", "途": "YOMD", "夜": "YONK", "卒": "YOOJ", "虎": "YPHU", "處": "YPHEN",
+    "些": "YPMM", "虛": "YPTM", "紫": "YPVIF", "膚": "YPWB", "盧": "YPWBT", "慮": "YPWP",
+    "襲": "YPYHV", "逝": "YQHL", "占": "YR", "調": "YRBGR", "亭": "YRBN", "豪": "YRBO",
+    "亮": "YRBU", "說": "YRCRU", "討": "YRDI", "訣": "YRDK", "詩": "YRGDI", "誌": "YRGP",
+    "讀": "YRGWC", "誘": "YRHDS", "話": "YRHJR", "訴": "YRHMY", "設": "YRHNE", "讚": "YRHUC",
+    "哀": "YRHV", "誠": "YRIHS", "試": "YRIPM", "計": "YRJ", "諸": "YRJKA", "訓": "YRLLL",
+    "評": "YRMFJ", "語": "YRMMR", "訂": "YRMN", "詞": "YRSMR", "記": "YRSU", "認": "YRSIP",
+    "請": "YRQMB", "誰": "YROG", "論": "YROMB", "警": "TKYMR", "護": "YRTOE", "講": "YRTTB",
+    "課": "YRWD", "譯": "YRWLJ", "訪": "YRYHS", "識": "YRYIA", "讓": "YRYRV", "該": "YRYVO",
+    "旅": "YSOHV", "旋": "YSONO", "族": "YSOOK", "施": "YSOPD", "旗": "YSOTC", "避": "YSRJ",
+    "遲": "YSYQ", "立": "YT", "音": "YTA", "竟": "YTAHU", "章": "YTAJ", "意": "YTAP",
+    "道": "YTHU", "戲": "YTI", "辛": "YTJ", "送": "YTK", "逆": "YTU", "端": "YTUMB",
+    "童": "YTWG", "遵": "YTWI", "站": "YTYR", "導": "YUDI", "競": "YUYTU", "亡": "YV",
+    "盲": "YVBU", "玄": "YVI", "畜": "YVIW", "忘": "YVP", "妄": "YVV", "巡": "YVVV",
+    "裏": "YWGV", "遇": "YWLB", "還": "YWLV", "衰": "YWMV", "齊": "YX", "劑": "YXLN",
+    "這": "YYMR", "遊": "YYSD"
+  },
+  "alt": {
+    "爲": ["IKNF"],
+    "裏": ["YWGV", "WGRV"],
+    "著": ["TJKA", "TBM"],
+    "群": ["SRTQ", "TQSJ"]
+  }
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. 24 個基本字根 + X 難字鍵 + Z 重鍵定義
+     ========================================================= */
+  const ROOTS = {
+    A: { zh: '日', cat: 'phil', catName: '哲理類', desc: '口訣：日、曰、白頭、巴頭（太陽與光明相關字形）' },
+    B: { zh: '月', cat: 'phil', catName: '哲理類', desc: '口訣：月、肉旁（⺼）、冂框、爫爪頭、目頭' },
+    C: { zh: '金', cat: 'phil', catName: '哲理類', desc: '口訣：金、釒旁、八字頭、丷倒八、小字頭' },
+    D: { zh: '木', cat: 'phil', catName: '哲理類', desc: '口訣：木、朩旁、寸底、皮右' },
+    E: { zh: '水', cat: 'phil', catName: '哲理類', desc: '口訣：水、氵三點水、氺水底、又右' },
+    F: { zh: '火', cat: 'phil', catName: '哲理類', desc: '口訣：火、灬四點火、小旁、光頭' },
+    G: { zh: '土', cat: 'phil', catName: '哲理類', desc: '口訣：土、士（上橫長）、走字頭' },
+    H: { zh: '竹', cat: 'stroke', catName: '筆劃類', desc: '口訣：竹、⺮竹頭、丿斜撇、白左' },
+    I: { zh: '戈', cat: 'stroke', catName: '筆劃類', desc: '口訣：戈、广廣頭、丶一點、厶私底' },
+    J: { zh: '十', cat: 'stroke', catName: '筆劃類', desc: '口訣：十、宀寶蓋頭、車旁、士頭' },
+    K: { zh: '大', cat: 'stroke', catName: '筆劃類', desc: '口訣：大、疒病頭、乂交叉、犬' },
+    L: { zh: '中', cat: 'stroke', catName: '筆劃類', desc: '口訣：中、丨直豎、衤衣旁、虫、巾' },
+    M: { zh: '一', cat: 'stroke', catName: '筆劃類', desc: '口訣：一橫、厂廠頭、石、王、雨頭' },
+    N: { zh: '弓', cat: 'stroke', catName: '筆劃類', desc: '口訣：弓、阝耳刀旁、乙勾、魚、子' },
+    O: { zh: '人', cat: 'body', catName: '人體類', desc: '口訣：人、亻單企人、入字頭、八、食旁' },
+    P: { zh: '心', cat: 'body', catName: '人體類', desc: '口訣：心、忄豎心旁、匕、比、勹包頭' },
+    Q: { zh: '手', cat: 'body', catName: '人體類', desc: '口訣：手、扌提手旁、夫、丰、羊頭' },
+    R: { zh: '口', cat: 'body', catName: '人體類', desc: '口訣：口、訁言字旁、⻊足字旁' },
+    S: { zh: '尸', cat: 'shape', catName: '字形類', desc: '口訣：尸、戶、匚、耳、馬、臣、羽' },
+    T: { zh: '廿', cat: 'shape', catName: '字形類', desc: '口訣：廿、艹草頭、共、並、革旁' },
+    U: { zh: '山', cat: 'shape', catName: '字形類', desc: '口訣：山、凵框、乚豎彎勾、兒底' },
+    V: { zh: '女', cat: 'shape', catName: '字形類', desc: '口訣：女、糹絞絲旁、巡之繞、巛' },
+    W: { zh: '田', cat: 'shape', catName: '字形類', desc: '口訣：田、囗大口框、罒四頭、黑頭' },
+    Y: { zh: '卜', cat: 'shape', catName: '字形類', desc: '口訣：卜、亠點橫頭、辶走之底、虍虎頭、方' },
+    X: { zh: '難', cat: 'diff', catName: '難字鍵', desc: '專用難字鍵！用於臼、龜、齊、肅、鹿、慶、身等特殊結構' },
+    Z: { zh: '重', cat: 'diff', catName: '標點重鍵', desc: '重字／標點輔助鍵（標準漢字拆碼不使用 Z）' }
+  };
+
+  const KB_ROWS = [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M']
+  ];
+
+  /* =========================================================
+     2. 內置 JSON 字庫載入 + localStorage 合併 + 一字多碼兼收
+     ========================================================= */
+  const STORAGE_KEYS = {
+    USER_DICT: 'cj3_kids_user_dict_v3',
+    ALT_DICT: 'cj3_kids_alt_dict_v3',
+    REPORTS: 'cj3_kids_reports_v3',
+    PROGRESS: 'cj3_kids_progress_v3'
+  };
+
+  function safeGetJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSetJSON(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  let EMBEDDED_DATA = { primary: {}, alt: {} };
+  try {
+    const rawScript = document.getElementById('app-dict-data');
+    if (rawScript && rawScript.textContent.trim()) {
+      const parsed = JSON.parse(rawScript.textContent);
+      EMBEDDED_DATA.primary = parsed.primary || {};
+      EMBEDDED_DATA.alt = parsed.alt || {};
+    }
+  } catch (e) {}
+
+  let USER_DICT = safeGetJSON(STORAGE_KEYS.USER_DICT, {});
+  let USER_ALT = safeGetJSON(STORAGE_KEYS.ALT_DICT, {});
+  let USER_REPORTS = safeGetJSON(STORAGE_KEYS.REPORTS, []);
+  let PROGRESS = safeGetJSON(STORAGE_KEYS.PROGRESS, { mastered: [], roundsCleared: 0, maxKbStreak: 0 });
+
+  let MASTER_DICT = {};
+  let MULTI_CODE_MAP = {};
+
+  function rebuildMasterDict() {
+    MASTER_DICT = Object.assign({}, EMBEDDED_DATA.primary, USER_DICT);
+    MULTI_CODE_MAP = {};
+
+    const addAlt = (ch, code) => {
+      if (!ch || !code) return;
+      if (!MULTI_CODE_MAP[ch]) MULTI_CODE_MAP[ch] = [];
+      if (!MULTI_CODE_MAP[ch].includes(code)) MULTI_CODE_MAP[ch].push(code);
+    };
+
+    for (const [ch, cd] of Object.entries(MASTER_DICT)) addAlt(ch, cd);
+    for (const [ch, arr] of Object.entries(EMBEDDED_DATA.alt || {})) {
+      if (Array.isArray(arr)) arr.forEach(c => addAlt(ch, c));
+    }
+    for (const [ch, arr] of Object.entries(USER_ALT || {})) {
+      if (Array.isArray(arr)) arr.forEach(c => addAlt(ch, c));
+    }
+
+    const total = Object.keys(MASTER_DICT).length;
+    const badgeText = `目前字庫：${total.toLocaleString()} 字`;
+    document.getElementById('dictCountPill').textContent = badgeText;
+    const dictBadge = document.getElementById('dictTabCountBadge');
+    if (dictBadge) dictBadge.textContent = badgeText;
+  }
+
+  function getCode(ch) {
+    return MASTER_DICT[ch] || '';
+  }
+
+  function getAllValidCodes(ch) {
+    return MULTI_CODE_MAP[ch] || (MASTER_DICT[ch] ? [MASTER_DICT[ch]] : []);
+  }
+
+  function codeToChinese(code) {
+    if (!code) return '';
+    return code.toUpperCase().split('').map(c => (ROOTS[c] ? ROOTS[c].zh : c)).join('');
+  }
+
+  function recordMasteredChar(ch) {
+    if (!ch) return;
+    if (!Array.isArray(PROGRESS.mastered)) PROGRESS.mastered = [];
+    if (!PROGRESS.mastered.includes(ch)) {
+      PROGRESS.mastered.push(ch);
+      safeSetJSON(STORAGE_KEYS.PROGRESS, PROGRESS);
+    }
+  }
+
+  /* =========================================================
+     3. 溫和 Web Audio 音效（零外部依賴）
+     ========================================================= */
+  let audioCtx = null;
+  function playTone(type) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'ok') {
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.09);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'err') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toastMsg');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  /* =========================================================
+     4. 虛擬倉頡鍵盤渲染與互動
+     ========================================================= */
+  function renderKeyboard() {
+    KB_ROWS.forEach((row, idx) => {
+      const rowEl = document.getElementById(`kbRow${idx + 1}`);
+      rowEl.innerHTML = row.map(k => {
+        const info = ROOTS[k];
+        const cls = k === 'Z' ? 'k-empty' : `k-${info.cat}`;
+        return `<button type="button" class="kb-key ${cls}" data-key="${k}">
+          <span class="kb-en">${k}</span><span class="kb-zh">${info ? info.zh : '—'}</span>
+        </button>`;
+      }).join('');
+    });
+  }
+
+  function setKeyboardBlindMode(isBlind) {
+    document.querySelectorAll('.kb-key').forEach(btn => {
+      btn.classList.toggle('blind-mode', !!isBlind);
+    });
+  }
+
+  function highlightKey(letter) {
+    document.querySelectorAll('.kb-key').forEach(btn => {
+      btn.classList.toggle('glow', letter && btn.dataset.key === letter.toUpperCase());
+    });
+  }
+
+  /* =========================================================
+     5. 模組 1：字根總覽（含 X 難 / Z 重）
+     ========================================================= */
+  function renderRootsTab() {
+    const groups = [
+      { cls: 'cat-phil', title: '🟡 哲理類（A–G）', keys: ['A','B','C','D','E','F','G'] },
+      { cls: 'cat-stroke', title: '🔵 筆劃類（H–N）', keys: ['H','I','J','K','L','M','N'] },
+      { cls: 'cat-body', title: '🟢 人體類（O–R）', keys: ['O','P','Q','R'] },
+      { cls: 'cat-shape', title: '🟣 字形類（S–Y）', keys: ['S','T','U','V','W','Y'] },
+      { cls: 'cat-diff', title: '🔴 難字與重字鍵（X / Z）', keys: ['X','Z'] }
+    ];
+    document.getElementById('rootsContainer').innerHTML = groups.map(g => `
+      <div class="cat-group ${g.cls}">
+        <div class="cat-label">${g.title}</div>
+        <div class="root-chips">
+          ${g.keys.map(k => `
+            <div class="root-chip" data-root="${k}">
+              <div class="rc-en">${k}</div>
+              <div class="rc-zh">${ROOTS[k].zh}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================
+     6. 模組 2：齊全 24 組輔助字形（支援分類篩選）
+     ========================================================= */
+  const AUX_GROUPS = [
+    { key: 'A', cat: 'phil', catName: '哲理', root: 'A (日)', badges: ['日(本字)', '曰(扁日)', '巴(頭)', '白(上)'], drill: ['明','昌','時','早','晴','晚'] },
+    { key: 'B', cat: 'phil', catName: '哲理', root: 'B (月)', badges: ['月(本字)', '⺼(肉旁)', '冂(框)', '爫(頭)', '目(頭)', '冊(扁)'], drill: ['朋','肝','腳','采','愛','買'] },
+    { key: 'C', cat: 'phil', catName: '哲理', root: 'C (金)', badges: ['金(本字)', '釒(金旁)', '八(頭)', '丷(倒八)', '小(頭)'], drill: ['銀','銅','鐵','公','分','弟'] },
+    { key: 'D', cat: 'phil', catName: '哲理', root: 'D (木)', badges: ['木(本字)', '朩(木旁)', '寸(字底)', '皮(右)', '朮(變體)'], drill: ['林','森','村','校','樹','波'] },
+    { key: 'E', cat: 'phil', catName: '哲理', root: 'E (水)', badges: ['水(本字)', '氵(三點)', '氺(水底)', '又(右)', '永(首)'], drill: ['海','河','湖','江','泉','友'] },
+    { key: 'F', cat: 'phil', catName: '哲理', root: 'F (火)', badges: ['火(本字)', '灬(四點)', '小(旁)', '光(頭)', '米(變體)', '半(頭)'], drill: ['炎','照','點','熱','沙','省'] },
+    { key: 'G', cat: 'phil', catName: '哲理', root: 'G (土)', badges: ['土(本字)', '士(上橫長)', '走(頭)', '去(上)'], drill: ['地','場','城','喜','吉','起'] },
+    { key: 'H', cat: 'stroke', catName: '筆劃', root: 'H (竹)', badges: ['竹(本字)', '⺮(竹頭)', '丿(斜撇)', '白(左)', '禾(首)', '彳(雙企)'], drill: ['笑','筆','等','箱','香','的'] },
+    { key: 'I', cat: 'stroke', catName: '筆劃', root: 'I (戈)', badges: ['戈(本字)', '广(廣頭)', '丶(一點)', '厶(私底)', '礻(示旁)', '冫(兩點)'], drill: ['我','成','廣','神','福','冷'] },
+    { key: 'J', cat: 'stroke', catName: '筆劃', root: 'J (十)', badges: ['十(本字)', '宀(寶蓋)', '車(旁)', '士(頭)', '穴(頭)', '革(首)'], drill: ['家','安','字','車','較','者'] },
+    { key: 'K', cat: 'stroke', catName: '筆劃', root: 'K (大)', badges: ['大(本字)', '疒(病頭)', '乂(交叉)', '犬(旁)', '犭(反犬)', '力(尾)'], drill: ['太','病','痛','狗','狼','勇'] },
+    { key: 'L', cat: 'stroke', catName: '筆劃', root: 'L (中)', badges: ['中(本字)', '丨(直豎)', '衤(衣旁)', '虫(旁)', '巾(旁)', '片(左)'], drill: ['書','畫','被','蝴蝶','帆','牌'] },
+    { key: 'M', cat: 'stroke', catName: '筆劃', root: 'M (一)', badges: ['一(本字)', '厂(廠頭)', '石(旁)', '王(旁)', '雨(頭)', '西(頭)'], drill: ['百','原','破','球','雪','雲'] },
+    { key: 'N', cat: 'stroke', catName: '筆劃', root: 'N (弓)', badges: ['弓(本字)', '阝(耳刀)', '乙(勾)', '魚(旁)', '子(旁)', '欠(尾)'], drill: ['張','陽','陰','魚','鮮','孩'] },
+    { key: 'O', cat: 'body', catName: '人體', root: 'O (人)', badges: ['人(本字)', '亻(單企)', '入(字頭)', '食(旁)', '飠(食旁)', '气(頭)'], drill: ['你','他','們','全','會','飯'] },
+    { key: 'P', cat: 'body', catName: '人體', root: 'P (心)', badges: ['心(本字)', '忄(豎心)', '匕(右)', '比(左)', '勹(包頭)', '七(變體)'], drill: ['想','感','快','慢','包','皆'] },
+    { key: 'Q', cat: 'body', catName: '人體', root: 'Q (手)', badges: ['手(本字)', '扌(提手)', '夫(頭)', '丰(頭)', '羊(頭)', '耒(旁)'], drill: ['打','提','抱','春','青','耕'] },
+    { key: 'R', cat: 'body', catName: '人體', root: 'R (口)', badges: ['口(本字)', '訁(言旁)', '⻊(足旁)', '品(字頭)', '占(右)'], drill: ['唱','吃','話','語','跑','跳'] },
+    { key: 'S', cat: 'shape', catName: '字形', root: 'S (尸)', badges: ['尸(本字)', '戶(頭)', '匚(框)', '耳(旁)', '馬(旁)', '臣(左)', '羽(頭)'], drill: ['屋','房','區','聽','馬','習'] },
+    { key: 'T', cat: 'shape', catName: '字形', root: 'T (廿)', badges: ['廿(本字)', '艹(草頭)', '共(頭)', '並(頭)', '業(首)', '首(首)'], drill: ['花','草','茶','葉','共','普'] },
+    { key: 'U', cat: 'shape', catName: '字形', root: 'U (山)', badges: ['山(本字)', '凵(框)', '乚(彎勾)', '兒(底)', '缶(旁)', '艸(雙屮)'], drill: ['山','出','峽','岸','先','元'] },
+    { key: 'V', cat: 'shape', catName: '字形', root: 'V (女)', badges: ['女(本字)', '糹(絞絲)', '巡(之繞)', '巛(三拐)', '爿(左)', '鄉(左)'], drill: ['好','媽','妹','紅','綠','線'] },
+    { key: 'W', cat: 'shape', catName: '字形', root: 'W (田)', badges: ['田(本字)', '囗(大口)', '罒(四頭)', '黑(頭)', '母(底)', '毋(框)'], drill: ['男','界','國','園','買','黑'] },
+    { key: 'Y', cat: 'shape', catName: '字形', root: 'Y (卜)', badges: ['卜(本字)', '亠(點橫)', '辶(走之)', '虍(虎頭)', '方(旁)', '立(頭)'], drill: ['高','亮','這','道','虎','立'] }
+  ];
+
+  let currentAuxCat = 'all';
+  function renderAuxTab() {
+    const filtered = currentAuxCat === 'all'
+      ? AUX_GROUPS
+      : AUX_GROUPS.filter(g => g.cat === currentAuxCat);
+
+    document.getElementById('auxContainer').innerHTML = filtered.map((g) => {
+      const origIdx = AUX_GROUPS.indexOf(g);
+      return `
+        <div class="aux-card">
+          <div class="aux-head">
+            <span class="aux-main-root">字根 ${g.root}<span class="aux-cat-tag">${g.catName}</span></span>
+            <button type="button" class="aux-drill-btn" data-auxidx="${origIdx}">🎯 特訓此組</button>
+          </div>
+          <div class="aux-badges">
+            ${g.badges.map(b => `<span class="aux-badge">${b}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* =========================================================
+     7. 模組 3：鍵盤記憶盲打訓練
+     ========================================================= */
+  const BASIC_24_KEYS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','Y'];
+  let kbQuiz = { target: 'A', score: 0, streak: 0 };
+
+  function nextKbQuiz() {
+    const candidates = BASIC_24_KEYS.filter(k => k !== kbQuiz.target);
+    kbQuiz.target = candidates[Math.floor(Math.random() * candidates.length)];
+    const info = ROOTS[kbQuiz.target];
+    document.getElementById('kbTargetRoot').textContent = info.zh;
+    document.getElementById('kbCatHint').textContent = `類別提示：${info.catName}`;
+    document.getElementById('kbFeedback').textContent = '請憑記憶撳出對應英文按鍵';
+    document.getElementById('kbFeedback').style.color = '#475569';
+  }
+
+  function handleKbQuizInput(key) {
+    if (key === 'Z' || key === 'X') {
+      showToast('盲打訓練專考 24 個基本字根鍵（A–Y，不含 X/Z）！');
+      return;
+    }
+    if (key === kbQuiz.target) {
+      playTone('ok');
+      kbQuiz.score += 10;
+      kbQuiz.streak += 1;
+      if (kbQuiz.streak > (PROGRESS.maxKbStreak || 0)) {
+        PROGRESS.maxKbStreak = kbQuiz.streak;
+        safeSetJSON(STORAGE_KEYS.PROGRESS, PROGRESS);
+      }
+      document.getElementById('kbScoreBadge').textContent = `得分: ${kbQuiz.score} ｜ 連勝: ${kbQuiz.streak}`;
+      document.getElementById('kbFeedback').textContent = `✅ 答啱啦！「${ROOTS[key].zh}」就係 ${key} 鍵！`;
+      document.getElementById('kbFeedback').style.color = '#16A34A';
+      setTimeout(nextKbQuiz, 520);
+    } else {
+      playTone('err');
+      kbQuiz.streak = 0;
+      document.getElementById('kbScoreBadge').textContent = `得分: ${kbQuiz.score} ｜ 連勝: 0`;
+      const pressedZh = ROOTS[key] ? ROOTS[key].zh : key;
+      document.getElementById('kbFeedback').textContent = `❌ 你撳咗 ${key}（${pressedZh}），再試下！`;
+      document.getElementById('kbFeedback').style.color = '#DC2626';
+    }
+  }
+
+  /* =========================================================
+     8. 模組 4：取碼規則
+     ========================================================= */
+  const DECOMP_RULES = [
+    {
+      title: '1️⃣ 連體字（最多取 4 碼）',
+      desc: '筆劃連埋一齊分唔開嘅字，按順序取「首、二、三、尾」最多四碼。',
+      examples: ['我', '成', '武', '鳥', '鬼', '身']
+    },
+    {
+      title: '2️⃣ 分體字：字首最多取 2 碼＋字身最多取 3 碼',
+      desc: '可以分成兩部分嘅字：「字首」只取首、尾最多 2 碼；「字身」取首、二、尾最多 3 碼（全字上限 5 碼）。',
+      examples: ['明', '晴', '辣', '材', '想', '感']
+    },
+    {
+      title: '3️⃣ 由上而下結構',
+      desc: '上下分層嘅字，先拆上面字首，再拆下面字身。',
+      examples: ['星', '早', '花', '草', '字', '學']
+    },
+    {
+      title: '4️⃣ 由左而右結構',
+      desc: '左右並排嘅字，先拆左邊字首，再拆右邊字身。',
+      examples: ['好', '媽', '銀', '海', '話', '謝']
+    },
+    {
+      title: '5️⃣ 由外而內結構',
+      desc: '有外框包住裡面嘅字，先取外框，再取裡面字根。',
+      examples: ['門', '間', '問', '國', '園', '同']
+    },
+    {
+      title: '6️⃣ 省略規則（包含省略）',
+      desc: '當字首或字身尾碼被外框完全包住（如「門、囗、同」），外框只取外圍，內部依序取碼，超出上限則省略中間碼。',
+      examples: ['開', '關', '閱', '闊', '圖', '圓']
+    }
+  ];
+
+  function renderRulesTab() {
+    document.getElementById('rulesContainer').innerHTML = DECOMP_RULES.map(r => `
+      <div class="rule-card">
+        <div class="rule-title">${r.title}</div>
+        <div class="rule-desc">${r.desc}</div>
+        <div class="rule-examples">
+          ${r.examples.map(ch => {
+            const cd = getCode(ch);
+            return `<span class="ex-pill" data-trychar="${ch}">${ch}：${codeToChinese(cd)} (${cd})</span>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================
+     9. 模組 6：奇形怪字（全部核對自 cj3-13053.txt，零空白）
+     ========================================================= */
+  const WEIRD_CATS = [
+    {
+      name: '❌ 難字鍵家族（含 X 難）',
+      items: [
+        { ch: '龜', tip: '刀頭(N) + 難(X) + 尾勾(U) → NXU' },
+        { ch: '身', tip: '撇(H) + 難(X) + 撇(H) → HXH' },
+        { ch: '臼', tip: '撇(H) + 難(X) → HX' },
+        { ch: '齊', tip: '點橫頭(Y) + 難(X) → YX' },
+        { ch: '肅', tip: '中(L) + 難(X) → LX' },
+        { ch: '慶', tip: '广(I) + 難(X) + 夊(E) → IXE' },
+        { ch: '與', tip: '臼(HX) + 卜(Y) + 八(C) → HXYC' },
+        { ch: '興', tip: '臼(HX) + 同(B) + 八(C) → HXBC' },
+        { ch: '兼', tip: '倒八(T) + 難(X) + 八(C) → TXC' },
+        { ch: '淵', tip: '氵(E) + 豎(L) + 難(X) + 豎(L) → ELXL' },
+        { ch: '姊', tip: '女(V) + 豎(L) + 難(X) + 撇(H) → VLXH' },
+        { ch: '寫', tip: '宀(J) + 臼(HX) + 灬(F) → JHXF' },
+        { ch: '瘦', tip: '疒(K) + 臼(HX) + 又(E) → KHXE' },
+        { ch: '鹿', tip: '广(I) + 難(X) + 比(P) → IXP' },
+        { ch: '兒', tip: '臼(HX) + 乚(U) → HXHU' },
+        { ch: '鼠', tip: '臼(HX) + 下面彎勾(V) → HXVYV' }
+      ]
+    },
+    {
+      name: '🌀 視覺陷阱與多碼字',
+      items: [
+        { ch: '舉', tip: '注意唔用難鍵！爫頭(H) + 八(C) + 手(Q) → HCQ' },
+        { ch: '學', tip: '爫(HB) + 冖(N) + 子(D) → HBND' },
+        { ch: '覺', tip: '爫(HB) + 見(BUU) → HBBUU' },
+        { ch: '風', tip: '几(HN) + 撇(H) + 中(L) + 點(I) → HNHLI' },
+        { ch: '飛', tip: '弓(N) + 人(O) + 竹(H) + 廿(T) + 人(O) → NOHTO' },
+        { ch: '發', tip: '癶(NO) + 弓(N) + 几(H) + 又(E) → NONHE' },
+        { ch: '難', tip: '廿(T) + 人人(O) + 隹(G) → TOG' },
+        { ch: '凸', tip: '冂(B) + 尸(S) + 尸(S) → BSS' },
+        { ch: '凹', tip: '尸(S) + 尸(S) + 山(U) → SSU' },
+        { ch: '樂', tip: '糹(V) + 白(I) + 木(D) → VID' },
+        { ch: '想', tip: '相[頭尾DU] + 心(P) → DUP' },
+        { ch: '感', tip: '咸[頭尾IR] + 心(P) → IRP' },
+        { ch: '辣', tip: '辛[頭尾YJ] + 束(DL) → YJDL' },
+        { ch: '材', tip: '木(D) + 才(DH) → DDH' }
+      ]
+    }
+  ];
+
+  function renderWeirdBook() {
+    document.getElementById('weirdBookView').innerHTML = WEIRD_CATS.map(cat => `
+      <div style="margin-bottom:10px;">
+        <div style="font-size:13px;font-weight:900;color:#831843;margin-bottom:5px;">${cat.name}</div>
+        <div class="weird-grid">
+          ${cat.items.map(it => {
+            const cd = getCode(it.ch);
+            return `<div class="weird-card" data-weird-ch="${it.ch}" data-weird-cd="${cd}" data-weird-tip="${it.tip}">
+              <div class="w-ch">${it.ch}</div>
+              <div class="w-cd">${codeToChinese(cd)} (${cd})</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================
+     10. 通用單屏打字引擎（支援一字多碼兼收驗證）
+     ========================================================= */
+  let activeTab = 'roots';
+  const stageStates = {
+    levels:   { containerId: 'stage-levels', label: '第 1 關', queue: [], idx: 0, typed: [], hintOpen: false, glowOn: false, levelNum: 1 },
+    weird:    { containerId: 'weirdDrillView', label: '怪字特訓', queue: [], idx: 0, typed: [], hintOpen: false, glowOn: false },
+    dictation:{ containerId: 'dictationStageView', label: '自訂默書', queue: [], idx: 0, typed: [], hintOpen: false, glowOn: false }
+  };
+
+  function getActiveTypingState() {
+    if (activeTab === 'levels') return stageStates.levels;
+    if (activeTab === 'weird' && document.getElementById('weirdDrillView').style.display !== 'none') return stageStates.weird;
+    if (activeTab === 'dictation' && document.getElementById('dictationStageView').style.display !== 'none') return stageStates.dictation;
+    return null;
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* 七大難度關卡動態篩選（自動排除含 X 難字） */
+  const LEVEL_DEFS = [
+    { num: 1, icon: '🌱', title: '第 1 關', sub: '一碼・基本字根', filter: (ch, cd) => cd.length === 1 && cd !== 'X' && cd !== 'Z' },
+    { num: 2, icon: '🌿', title: '第 2 關', sub: '二碼・哲理類 A–G', filter: (ch, cd) => cd.length === 2 && /^[A-G]{2}$/.test(cd) },
+    { num: 3, icon: '🎋', title: '第 3 關', sub: '二碼・哲理＋筆劃', filter: (ch, cd) => cd.length === 2 && /^[A-N]{2}$/.test(cd) && /[H-N]/.test(cd) },
+    { num: 4, icon: '🚀', title: '第 4 關', sub: '二碼・全類型綜合', filter: (ch, cd) => cd.length === 2 && !cd.includes('X') && /[O-Y]/.test(cd) },
+    { num: 5, icon: '🔥', title: '第 5 關', sub: '三碼・進階挑戰', filter: (ch, cd) => cd.length === 3 && !cd.includes('X') },
+    { num: 6, icon: '⚡', title: '第 6 關', sub: '四碼・高階挑戰', filter: (ch, cd) => cd.length === 4 && !cd.includes('X') },
+    { num: 7, icon: '👑', title: '第 7 關', sub: '五碼・終極大師', filter: (ch, cd) => cd.length === 5 && !cd.includes('X') }
+  ];
+
+  function getLevelPool(levelNum) {
+    const def = LEVEL_DEFS.find(d => d.num === levelNum);
+    if (!def) return [];
+    const out = [];
+    for (const [ch, cd] of Object.entries(MASTER_DICT)) {
+      if (def.filter(ch, cd)) out.push(ch);
+    }
+    return out;
+  }
+
+  function renderLevelButtons() {
+    const currentLv = stageStates.levels.levelNum || 1;
+    document.getElementById('levelGrid').innerHTML = LEVEL_DEFS.map(def => {
+      const pool = getLevelPool(def.num);
+      return `<button type="button" class="level-btn ${def.num === currentLv ? 'active' : ''}" data-lv="${def.num}">
+        <div class="lv-name">${def.icon} ${def.title}</div>
+        <div class="lv-sub">${def.sub}・題庫 ${pool.length.toLocaleString()} 字</div>
+      </button>`;
+    }).join('');
+  }
+
+  function startStage(mode, chars, label, extra) {
+    const st = stageStates[mode];
+    if (!chars || !chars.length) {
+      showToast('暫無可用題目');
+      return;
+    }
+    st.queue = chars;
+    st.idx = 0;
+    st.typed = [];
+    st.hintOpen = false;
+    st.glowOn = false;
+    st.label = label;
+    if (extra) Object.assign(st, extra);
+    renderStage(mode);
+  }
+
+  function getActiveTargetCode(st) {
+    const ch = st.queue[st.idx] || '日';
+    const allCodes = getAllValidCodes(ch);
+    const prefix = st.typed.join('');
+    const matching = allCodes.find(c => c.startsWith(prefix));
+    return matching || allCodes[0] || 'A';
+  }
+
+  function renderStage(mode) {
+    const st = stageStates[mode];
+    const box = document.getElementById(st.containerId);
+    if (!box) return;
+    const ch = st.queue[st.idx] || '日';
+    const ans = getActiveTargetCode(st);
+    const total = st.queue.length;
+    const progressText = `${st.label}・第 ${st.idx + 1} / ${total} 題`;
+
+    const slotsHtml = ans.split('').map((_, i) => {
+      if (i < st.typed.length) {
+        const k = st.typed[i];
+        return `<div class="code-slot filled">
+          <span class="s-zh">${ROOTS[k] ? ROOTS[k].zh : k}</span>
+          <span class="s-en">${k}</span>
+        </div>`;
+      }
+      return `<div class="code-slot ${i === st.typed.length ? 'active' : ''}">${i + 1}</div>`;
+    }).join('');
+
+    const allCodes = getAllValidCodes(ch);
+    const altNote = allCodes.length > 1 ? `（兼收碼：${allCodes.slice(1).join(' / ')}）` : '';
+
+    box.innerHTML = `
+      <div class="practice-stage">
+        <div class="stage-topbar">
+          <span class="stage-badge">${progressText}</span>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn flag" data-stact="flag" data-mode="${mode}">🚩 錯碼?</button>
+            <button type="button" class="mini-btn" data-stact="reroll" data-mode="${mode}">🔄 換題</button>
+            <button type="button" class="mini-btn" data-stact="skip" data-mode="${mode}">跳過 ⏭️</button>
+          </div>
+        </div>
+        <div class="char-and-slots">
+          <div class="target-char-box">${ch}</div>
+          <div class="slots-row">${slotsHtml}</div>
+        </div>
+        <div class="ctrl-row">
+          <button type="button" class="ctrl-btn ctrl-hint" data-stact="hint" data-mode="${mode}">💡 提示</button>
+          <button type="button" class="ctrl-btn ctrl-glow" data-stact="glow" data-mode="${mode}">🔦 亮燈</button>
+          <button type="button" class="ctrl-btn ctrl-back" data-stact="back" data-mode="${mode}">⌫ 退格</button>
+          <button type="button" class="ctrl-btn ctrl-clear" data-stact="clear" data-mode="${mode}">🗑️ 清除</button>
+        </div>
+        <div class="hint-banner ${st.hintOpen ? 'show' : ''}">
+          💡 拆字提示：「${ch}」＝ ${codeToChinese(ans)} (${ans})${altNote}
+        </div>
+      </div>
+    `;
+
+    if (getActiveTypingState() === st) {
+      if (st.glowOn && st.typed.length < ans.length) {
+        highlightKey(ans[st.typed.length]);
+      } else {
+        highlightKey(null);
+      }
+    }
+  }
+
+  function handleTypingKey(key) {
+    if (activeTab === 'keyboard') {
+      handleKbQuizInput(key);
+      return;
+    }
+    const st = getActiveTypingState();
+    if (!st) return;
+    const ch = st.queue[st.idx];
+    const allCodes = getAllValidCodes(ch);
+    if (!allCodes.length) return;
+
+    const nextPrefix = st.typed.join('') + key;
+    const matchedCode = allCodes.find(c => c.startsWith(nextPrefix));
+
+    if (matchedCode) {
+      playTone('click');
+      st.typed.push(key);
+      const modeName = Object.keys(stageStates).find(k => stageStates[k] === st);
+      if (allCodes.includes(nextPrefix)) {
+        playTone('ok');
+        recordMasteredChar(ch);
+        renderStage(modeName);
+        setTimeout(() => {
+          advanceStage(modeName);
+        }, 380);
+      } else {
+        renderStage(modeName);
+      }
+    } else {
+      playTone('err');
+      const pressedZh = ROOTS[key] ? ROOTS[key].zh : key;
+      showToast(`❌ 唔係「${pressedZh} (${key})」，再諗下！`);
+    }
+  }
+
+  function advanceStage(mode) {
+    const st = stageStates[mode];
+    st.typed = [];
+    st.hintOpen = false;
+    st.glowOn = false;
+    highlightKey(null);
+
+    if (st.idx + 1 < st.queue.length) {
+      st.idx += 1;
+      renderStage(mode);
+    } else {
+      PROGRESS.roundsCleared = (PROGRESS.roundsCleared || 0) + 1;
+      safeSetJSON(STORAGE_KEYS.PROGRESS, PROGRESS);
+
+      if (mode === 'levels') {
+        document.getElementById('rmTitle').textContent = `🎉 恭喜完成${st.label}！`;
+        document.getElementById('rmBody').innerHTML = `
+          <div style="text-align:center;padding:8px 0;">
+            <div style="font-size:48px;">🏆</div>
+            <div style="font-size:15px;font-weight:900;color:#15803D;margin:6px 0;">你已經完成本輪全部 ${st.queue.length} 題挑戰！</div>
+            <button type="button" class="primary-btn" id="nextLevelModalBtn">繼續挑戰下一關 / 新一輪</button>
+          </div>
+        `;
+        document.getElementById('rootModal').classList.add('open');
+        const nextLv = st.levelNum < 7 ? st.levelNum + 1 : 7;
+        startStage('levels', shuffleArr(getLevelPool(nextLv)).slice(0, 8), `第 ${nextLv} 關`, { levelNum: nextLv });
+        renderLevelButtons();
+      } else if (mode === 'dictation') {
+        showToast('🎉 默書練習全部完成！');
+        document.getElementById('dictationStageView').style.display = 'none';
+        document.getElementById('dictationSetupView').style.display = 'block';
+      } else {
+        showToast('🎉 完成一輪！已為你載入新題目');
+        st.queue = shuffleArr(st.queue);
+        st.idx = 0;
+        renderStage(mode);
+      }
+    }
+  }
+
+  /* =========================================================
+     11. 自訂默書解析 + 標準 cj3-13053.txt 匯入 + 永久離線版 HTML 匯出
+     ========================================================= */
+  function extractUniqueHanzi(text) {
+    const matches = (text || '').match(/[\u4E00-\u9FFF\u3400-\u4DBF]/g) || [];
+    return Array.from(new Set(matches));
+  }
+
+  function renderDictationPreview() {
+    const chars = extractUniqueHanzi(document.getElementById('dictInput').value);
+    const grid = document.getElementById('dictPreviewGrid');
+    if (!chars.length) {
+      grid.innerHTML = '';
+      return;
+    }
+    grid.innerHTML = chars.map(ch => {
+      const cd = getCode(ch);
+      if (cd) {
+        return `<div class="dp-card">
+          <div class="dp-ch">${ch}</div>
+          <div class="dp-cd">${codeToChinese(cd)} (${cd})</div>
+        </div>`;
+      }
+      return `<div class="dp-card unlisted">
+        <div class="dp-ch">${ch}</div>
+        <div class="dp-cd" style="color:#EA580C;">待補碼</div>
+        <div class="dp-input-row">
+          <input type="text" class="dp-input" maxlength="5" placeholder="英文碼" data-fillch="${ch}" />
+          <button type="button" class="dp-save" data-savech="${ch}">存</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function importStandardCj3Text(rawText) {
+    const lines = rawText.split(/\r?\n/);
+    let inData = !rawText.includes('[数据]') && !rawText.includes('[數據]');
+    let newCharsCount = 0;
+    let totalParsedLines = 0;
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      if (trimmed === '[数据]' || trimmed === '[數據]') {
+        inData = true;
+        continue;
+      }
+      if (!inData || trimmed.startsWith('&') || trimmed.startsWith('#')) continue;
+
+      const parts = trimmed.split(/\s+/);
+      if (parts.length < 2) continue;
+      const code = parts[0].toUpperCase();
+      const word = parts[1];
+
+      /* 過濾標點符號、重鍵及非法格式 */
+      if (!/^[A-Y]{1,5}$/.test(code)) continue;
+      if (code.startsWith('Z') || code.startsWith('YYY') || code.startsWith('ZX') || code.startsWith('X')) continue;
+      if (!/^[\u4E00-\u9FFF\u3400-\u4DBF]$/.test(word)) continue;
+
+      totalParsedLines++;
+      if (!MASTER_DICT[word] && !USER_DICT[word]) {
+        USER_DICT[word] = code;
+        newCharsCount++;
+      } else {
+        const primaryExisting = USER_DICT[word] || EMBEDDED_DATA.primary[word];
+        if (primaryExisting && primaryExisting !== code) {
+          if (!USER_ALT[word]) USER_ALT[word] = [];
+          if (!USER_ALT[word].includes(code)) USER_ALT[word].push(code);
+        }
+      }
+    }
+
+    if (totalParsedLines > 0) {
+      safeSetJSON(STORAGE_KEYS.USER_DICT, USER_DICT);
+      safeSetJSON(STORAGE_KEYS.ALT_DICT, USER_ALT);
+      rebuildMasterDict();
+      renderLevelButtons();
+      renderDictationPreview();
+      renderWeirdBook();
+      renderAchieveTab();
+    }
+    return { newCharsCount, totalParsedLines };
+  }
+
+  /* 一鍵匯出永久離線版 HTML（把完整字庫寫入 #app-dict-data 並下載） */
+  function exportPermanentOfflineHtml() {
+    try {
+      const mergedAlt = {};
+      for (const [ch, list] of Object.entries(MULTI_CODE_MAP)) {
+        if (list.length > 1) mergedAlt[ch] = list.slice(1);
+      }
+
+      const payloadObj = {
+        primary: MASTER_DICT,
+        alt: mergedAlt
+      };
+      const jsonString = JSON.stringify(payloadObj).replace(/<\/script>/gi, '<\\/script>');
+
+      const docClone = document.documentElement.cloneNode(true);
+
+      /* 注入完整字庫 JSON */
+      const dictScript = docClone.querySelector('#app-dict-data');
+      if (dictScript) {
+        dictScript.textContent = '\n' + jsonString + '\n';
+      }
+
+      /* 重設 Modal、Toast、分頁與輸入狀態，確保下載版開啟乾淨整潔 */
+      docClone.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+      const toastEl = docClone.querySelector('#toastMsg');
+      if (toastEl) {
+        toastEl.classList.remove('show');
+        toastEl.textContent = '';
+      }
+      docClone.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'roots'));
+      docClone.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-roots'));
+      docClone.querySelectorAll('.kb-key').forEach(k => k.classList.remove('blind-mode', 'glow'));
+
+      const setupV = docClone.querySelector('#dictationSetupView');
+      const stageV = docClone.querySelector('#dictationStageView');
+      if (setupV) setupV.style.display = 'block';
+      if (stageV) {
+        stageV.style.display = 'none';
+        stageV.innerHTML = '';
+      }
+
+      const totalCount = Object.keys(MASTER_DICT).length;
+      const pill = docClone.querySelector('#dictCountPill');
+      if (pill) pill.textContent = `目前字庫：${totalCount.toLocaleString()} 字`;
+
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cangjie_kids_offline_${totalCount}words.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      showToast(`💾 已匯出永久離線版（內含 ${totalCount.toLocaleString()} 字）！`);
+    } catch (err) {
+      showToast('匯出失敗，請重試');
+    }
+  }
+
+  /* =========================================================
+     12. 模組 8：學習成就
+     ========================================================= */
+  function renderAchieveTab() {
+    const mastered = Array.isArray(PROGRESS.mastered) ? PROGRESS.mastered : [];
+    const rounds = PROGRESS.roundsCleared || 0;
+    const streak = PROGRESS.maxKbStreak || 0;
+    const totalDict = Object.keys(MASTER_DICT).length;
+
+    const badges = [
+      { ico: '🌱', name: '倉頡小新星', desc: '學會拆出第 1 個中文字', ok: mastered.length >= 1 },
+      { ico: '🔥', name: '拆字小能手', desc: '累計掌握 20 個中文字', ok: mastered.length >= 20 },
+      { ico: '⚡', name: '盲打記憶王', desc: '鍵盤盲打連勝達 10 題', ok: streak >= 10 },
+      { ico: '🏆', name: '闖關達人', desc: '完成 3 輪拆字或默書練習', ok: rounds >= 3 },
+      { ico: '📚', name: '萬字大博士', desc: '字庫已載入超過 10,000 字', ok: totalDict >= 10000 },
+      { ico: '👑', name: '倉頡小博士', desc: '累計掌握 50 個中文字', ok: mastered.length >= 50 }
+    ];
+
+    document.getElementById('achieveContainer').innerHTML = `
+      <div class="ach-stats-grid">
+        <div class="ach-stat-box">
+          <div class="ach-num">${mastered.length}</div>
+          <div class="ach-lbl">已掌握生字</div>
+        </div>
+        <div class="ach-stat-box">
+          <div class="ach-num">${rounds}</div>
+          <div class="ach-lbl">完成練習輪數</div>
+        </div>
+        <div class="ach-stat-box">
+          <div class="ach-num">${streak}</div>
+          <div class="ach-lbl">盲打最高連勝</div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:900;margin-bottom:5px;">🎖️ 成就勳章</div>
+      <div class="badge-grid">
+        ${badges.map(b => `
+          <div class="badge-card ${b.ok ? 'unlocked' : ''}">
+            <div class="badge-ico">${b.ico}</div>
+            <div>
+              <div class="badge-name">${b.name}</div>
+              <div class="badge-desc">${b.desc}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="font-size:13px;font-weight:900;margin-bottom:5px;">✅ 已掌握生字紀錄（${mastered.length} 字）</div>
+      <div class="mastered-chips">
+        ${mastered.length ? mastered.map(c => `<span class="m-chip">${c}</span>`).join('') : '<span style="font-size:12px;color:#94A3B8;">完成拆字或默書題目後會自動記錄喺度！</span>'}
+      </div>
+    `;
+  }
+
+  /* =========================================================
+     13. 錯碼舉報 / 即場修正 與 老師 Debug 面板
+     ========================================================= */
+  function openFixModal(ch) {
+    const oldCode = getCode(ch) || '無';
+    document.getElementById('fixBody').innerHTML = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <div style="font-size:42px;font-weight:900;color:#0F172A;">${ch}</div>
+        <div style="font-size:12.5px;color:#64748B;font-weight:700;">目前顯示編碼：<strong>${codeToChinese(oldCode)} (${oldCode})</strong></div>
+      </div>
+      <label style="display:block;font-size:12px;font-weight:800;margin-bottom:4px;">輸入正確香港第三代倉頡英文碼（1–5 碼 A–Y）：</label>
+      <input type="text" id="fixNewCodeInput" maxlength="5" placeholder="例如：YJDL" style="width:100%;padding:9px;border:2px solid #0284C7;border-radius:10px;font-size:16px;font-weight:900;text-transform:uppercase;user-select:text;" />
+      <button type="button" class="primary-btn" id="confirmFixBtn" data-ch="${ch}">✅ 儲存修正並永久同步</button>
+    `;
+    document.getElementById('fixModal').classList.add('open');
+  }
+
+  function renderDebugTab(sub) {
+    const body = document.getElementById('debugBody');
+    const entries = Object.entries(MASTER_DICT);
+    if (sub === 'health') {
+      let invalidCount = 0;
+      entries.forEach(([, cd]) => {
+        if (!/^[A-Y]{1,5}$/.test(cd)) invalidCount++;
+      });
+      const checkLa = getCode('辣') === 'YJDL';
+      const checkCai = getCode('材') === 'DDH';
+      const checkLe = getCode('樂') === 'VID';
+      const lvCounts = LEVEL_DEFS.map(d => `第${d.num}關: ${getLevelPool(d.num).length}字`).join(' ｜ ');
+      body.innerHTML = `
+        <div class="dbg-stat-row"><span>目前字庫總數 (MASTER_DICT)</span><span class="dbg-ok">${entries.length.toLocaleString()} 字</span></div>
+        <div class="dbg-stat-row"><span>一字多碼兼收詞條</span><span class="dbg-ok">${Object.keys(MULTI_CODE_MAP).filter(k => MULTI_CODE_MAP[k].length > 1).length} 字</span></div>
+        <div class="dbg-stat-row"><span>無效按鍵 / 格式異常</span><span class="${invalidCount === 0 ? 'dbg-ok' : 'dbg-err'}">${invalidCount} 錯誤</span></div>
+        <div class="dbg-stat-row"><span>標準驗證：辣=YJDL / 材=DDH / 樂=VID</span><span class="${(checkLa && checkCai && checkLe) ? 'dbg-ok' : 'dbg-err'}">${(checkLa && checkCai && checkLe) ? '100% 通過' : '異常'}</span></div>
+        <div style="background:#F8FAFC;border-radius:8px;padding:7px;font-size:11.5px;font-weight:700;color:#334155;margin-top:6px;">
+          📊 闖關題庫分佈：<br/>${lvCounts}
+        </div>
+      `;
+    } else if (sub === 'browse') {
+      body.innerHTML = `
+        <input type="text" id="dbgSearchInput" placeholder="搜尋中文字或英文碼（如：樂、VID、辣）" style="width:100%;padding:7px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:13px;margin-bottom:6px;user-select:text;" />
+        <div id="dbgSearchResults" style="max-height:240px;overflow-y:auto;"></div>
+      `;
+      const renderSearch = (q) => {
+        const kw = (q || '').trim().toUpperCase();
+        const filtered = entries.filter(([ch, cd]) => !kw || ch.includes(kw) || cd.includes(kw)).slice(0, 60);
+        document.getElementById('dbgSearchResults').innerHTML = filtered.map(([ch, cd]) => `
+          <div class="dbg-list-item">
+            <span><strong style="font-size:18px;">${ch}</strong> → ${codeToChinese(cd)} (${cd})</span>
+            <button type="button" class="mini-btn" data-dbgfix="${ch}">✏️ 修正</button>
+          </div>
+        `).join('');
+      };
+      renderSearch('');
+      document.getElementById('dbgSearchInput').addEventListener('input', e => renderSearch(e.target.value));
+    } else {
+      body.innerHTML = `
+        <p style="font-size:12px;color:#475569;margin-top:0;">1. 先匯入標準 <code>cj3-13053.txt</code>（可一次讀入全部 13,053 個繁體字）；<br/>2. 再按「匯出永久離線版 HTML」即可下載內置完整字庫嘅獨立網頁檔：</p>
+        <div class="io-btn-grid" style="margin-bottom:8px;">
+          <button type="button" class="import-btn" id="dbgImportBtn">📂 匯入標準 cj3-13053.txt 字庫</button>
+          <button type="button" class="export-btn" id="dbgExportBtn">💾 匯出永久離線版 HTML</button>
+        </div>
+        <button type="button" class="import-btn" id="dbgResetBtn" style="width:100%;background:#FEF2F2;color:#DC2626;border-color:#FECACA;box-shadow:none;">⚠️ 清除本機快取並還原為內置預設字庫</button>
+      `;
+    }
+  }
+
+  /* =========================================================
+     14. 統一事件監聽與初始化
+     ========================================================= */
+  function switchTab(tabName) {
+    activeTab = tabName;
+    highlightKey(null);
+    setKeyboardBlindMode(tabName === 'keyboard');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+
+    if (tabName === 'keyboard') nextKbQuiz();
+    if (tabName === 'levels') {
+      renderLevelButtons();
+      if (!stageStates.levels.queue.length) {
+        startStage('levels', shuffleArr(getLevelPool(1)).slice(0, 8), '第 1 關', { levelNum: 1 });
+      }
+    }
+    if (tabName === 'dictation') renderDictationPreview();
+    if (tabName === 'achieve') renderAchieveTab();
+  }
+
+  let owlClicks = 0;
+  let owlTimer = null;
+
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+
+    /* 貓頭鷹連按 5 下開啟 Debug 面板 */
+    if (t.closest('#owlTrigger')) {
+      owlClicks++;
+      clearTimeout(owlTimer);
+      owlTimer = setTimeout(() => { owlClicks = 0; }, 4000);
+      if (owlClicks >= 3 && owlClicks < 5) {
+        showToast(`再按 ${5 - owlClicks} 下開啟老師檢查面板...`);
+      } else if (owlClicks >= 5) {
+        owlClicks = 0;
+        renderDebugTab('health');
+        document.getElementById('debugModal').classList.add('open');
+      }
+      return;
+    }
+
+    /* 主分頁切換 */
+    const navBtn = t.closest('.nav-btn');
+    if (navBtn) {
+      playTone('click');
+      switchTab(navBtn.dataset.tab);
+      return;
+    }
+
+    /* 字根總覽卡片詳情 */
+    const rChip = t.closest('.root-chip');
+    if (rChip) {
+      playTone('click');
+      const k = rChip.dataset.root;
+      const info = ROOTS[k];
+      document.getElementById('rmTitle').textContent = `字根「${info.zh}」(${k} 鍵)`;
+      document.getElementById('rmBody').innerHTML = `
+        <div style="text-align:center;margin-bottom:8px;">
+          <div style="display:inline-flex;width:64px;height:64px;border-radius:16px;background:#FEF9C3;border:3px solid #EAB308;align-items:center;justify-content:center;font-size:38px;font-weight:900;">${info.zh}</div>
+          <div style="font-size:14px;font-weight:900;color:#0369A1;margin-top:6px;">英文鍵位：${k} ｜ ${info.catName}</div>
+        </div>
+        <div style="background:#F8FAFC;border-radius:10px;padding:9px;font-size:13px;color:#334155;">${info.desc}</div>
+      `;
+      document.getElementById('rootModal').classList.add('open');
+      return;
+    }
+
+    /* 輔助字形類別篩選 */
+    const auxPill = t.closest('.filter-pill');
+    if (auxPill) {
+      playTone('click');
+      currentAuxCat = auxPill.dataset.auxcat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === auxPill));
+      renderAuxTab();
+      return;
+    }
+
+    /* 輔助字形特訓 */
+    const auxBtn = t.closest('.aux-drill-btn');
+    if (auxBtn) {
+      playTone('click');
+      const grp = AUX_GROUPS[Number(auxBtn.dataset.auxidx)];
+      switchTab('dictation');
+      document.getElementById('dictationSetupView').style.display = 'none';
+      document.getElementById('dictationStageView').style.display = 'block';
+      startStage('dictation', shuffleArr(grp.drill), `輔助字形 ${grp.root}`);
+      return;
+    }
+
+    /* 取碼規則例字試打 */
+    const exPill = t.closest('.ex-pill');
+    if (exPill) {
+      playTone('click');
+      const ch = exPill.dataset.trychar;
+      switchTab('dictation');
+      document.getElementById('dictationSetupView').style.display = 'none';
+      document.getElementById('dictationStageView').style.display = 'block';
+      startStage('dictation', [ch, ...shuffleArr(['明','晴','辣','材','想','感','開','關','國','園'])], '取碼規則練習');
+      return;
+    }
+
+    /* 闖關按鈕 */
+    const lvBtn = t.closest('.level-btn');
+    if (lvBtn) {
+      playTone('click');
+      const lv = Number(lvBtn.dataset.lv);
+      const pool = getLevelPool(lv);
+      startStage('levels', shuffleArr(pool).slice(0, 8), `第 ${lv} 關`, { levelNum: lv });
+      renderLevelButtons();
+      return;
+    }
+
+    /* 怪字子分頁 */
+    const wSub = t.closest('.subtab-btn');
+    if (wSub) {
+      playTone('click');
+      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b === wSub));
+      if (wSub.dataset.wsub === 'book') {
+        document.getElementById('weirdBookView').style.display = 'block';
+        document.getElementById('weirdDrillView').style.display = 'none';
+        highlightKey(null);
+      } else {
+        document.getElementById('weirdBookView').style.display = 'none';
+        document.getElementById('weirdDrillView').style.display = 'block';
+        const allWeird = WEIRD_CATS.flatMap(c => c.items.map(i => i.ch));
+        startStage('weird', shuffleArr(allWeird), '怪字特訓');
+      }
+      return;
+    }
+
+    /* 怪字圖鑑卡片 */
+    const wCard = t.closest('.weird-card');
+    if (wCard) {
+      playTone('click');
+      const ch = wCard.dataset.weirdCh;
+      const cd = wCard.dataset.weirdCd;
+      const tip = wCard.dataset.weirdTip;
+      document.getElementById('rmTitle').textContent = `奇形怪字「${ch}」`;
+      document.getElementById('rmBody').innerHTML = `
+        <div style="text-align:center;margin-bottom:8px;">
+          <div style="display:inline-flex;width:68px;height:68px;border-radius:16px;background:#FDF2F8;border:3px solid #EC4899;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#831843;">${ch}</div>
+          <div style="font-size:18px;font-weight:900;color:#BE185D;margin-top:6px;">${codeToChinese(cd)} (${cd})</div>
+        </div>
+        <div style="background:#FFFBEB;border-radius:10px;padding:9px;font-size:13px;font-weight:700;color:#78350F;">💡 拆字口訣：${tip}</div>
+      `;
+      document.getElementById('rootModal').classList.add('open');
+      return;
+    }
+
+    /* 練習舞台控制按鈕 */
+    const stAct = t.closest('[data-stact]');
+    if (stAct) {
+      playTone('click');
+      const mode = stAct.dataset.mode;
+      const act = stAct.dataset.stact;
+      const st = stageStates[mode];
+      const ch = st.queue[st.idx];
+      if (act === 'hint') {
+        st.hintOpen = !st.hintOpen;
+        renderStage(mode);
+      } else if (act === 'glow') {
+        st.glowOn = !st.glowOn;
+        renderStage(mode);
+      } else if (act === 'back') {
+        st.typed.pop();
+        renderStage(mode);
+      } else if (act === 'clear') {
+        st.typed = [];
+        renderStage(mode);
+      } else if (act === 'skip') {
+        advanceStage(mode);
+      } else if (act === 'reroll') {
+        if (mode === 'levels') {
+          startStage('levels', shuffleArr(getLevelPool(st.levelNum)).slice(0, 8), `第 ${st.levelNum} 關`, { levelNum: st.levelNum });
+        } else {
+          st.queue = shuffleArr(st.queue);
+          st.idx = 0;
+          st.typed = [];
+          renderStage(mode);
+        }
+      } else if (act === 'flag') {
+        openFixModal(ch);
+      }
+      return;
+    }
+
+    /* 虛擬鍵盤按鍵 */
+    const kbKey = t.closest('.kb-key');
+    if (kbKey) {
+      handleTypingKey(kbKey.dataset.key);
+      return;
+    }
+
+    /* 自訂默書：儲存待補碼 */
+    const saveChBtn = t.closest('[data-savech]');
+    if (saveChBtn) {
+      const ch = saveChBtn.dataset.savech;
+      const inp = document.querySelector(`input[data-fillch="${ch}"]`);
+      const val = (inp ? inp.value : '').trim().toUpperCase();
+      if (!/^[A-Y]{1,5}$/.test(val)) {
+        showToast('請輸入 1 至 5 個有效英文碼（A–Y）');
+        return;
+      }
+      USER_DICT[ch] = val;
+      safeSetJSON(STORAGE_KEYS.USER_DICT, USER_DICT);
+      rebuildMasterDict();
+      renderDictationPreview();
+      showToast(`✅ 已儲存「${ch}」＝ ${val}`);
+      return;
+    }
+
+    /* 自訂默書：開始打字 */
+    if (t.closest('#startDictationBtn')) {
+      const chars = extractUniqueHanzi(document.getElementById('dictInput').value).filter(c => !!getCode(c));
+      if (!chars.length) {
+        showToast('請先輸入至少一個已有倉頡碼嘅中文字');
+        return;
+      }
+      document.getElementById('dictationSetupView').style.display = 'none';
+      document.getElementById('dictationStageView').style.display = 'block';
+      startStage('dictation', chars, '自訂默書');
+      return;
+    }
+
+    /* 匯入標準 cj3-13053.txt 檔案 */
+    if (t.closest('#dictImportBtn') || t.closest('#dbgImportBtn')) {
+      document.getElementById('cj3FileInput').click();
+      return;
+    }
+
+    /* 匯出永久離線版 HTML */
+    if (t.closest('#dictExportBtn') || t.closest('#dbgExportBtn')) {
+      exportPermanentOfflineHtml();
+      return;
+    }
+
+    /* 確認錯碼修正 */
+    const confirmFix = t.closest('#confirmFixBtn');
+    if (confirmFix) {
+      const ch = confirmFix.dataset.ch;
+      const oldCode = getCode(ch) || '無';
+      const newCode = (document.getElementById('fixNewCodeInput').value || '').trim().toUpperCase();
+      if (!/^[A-Y]{1,5}$/.test(newCode)) {
+        showToast('請輸入 1 至 5 個有效英文碼（A–Y）');
+        return;
+      }
+      USER_DICT[ch] = newCode;
+      USER_REPORTS.push({ ch, oldCode, newCode, time: new Date().toLocaleString('zh-HK') });
+      safeSetJSON(STORAGE_KEYS.USER_DICT, USER_DICT);
+      safeSetJSON(STORAGE_KEYS.REPORTS, USER_REPORTS);
+      rebuildMasterDict();
+      renderLevelButtons();
+      renderWeirdBook();
+      renderDictationPreview();
+      const st = getActiveTypingState();
+      if (st) {
+        st.typed = [];
+        renderStage(Object.keys(stageStates).find(k => stageStates[k] === st));
+      }
+      document.getElementById('fixModal').classList.remove('open');
+      showToast(`✅ 已將「${ch}」更新為 ${newCode}`);
+      return;
+    }
+
+    /* Debug 面板分頁與功能 */
+    const dbgTab = t.closest('.dbg-tab');
+    if (dbgTab) {
+      document.querySelectorAll('.dbg-tab').forEach(b => b.classList.toggle('active', b === dbgTab));
+      renderDebugTab(dbgTab.dataset.dbgtab);
+      return;
+    }
+
+    const dbgFix = t.closest('[data-dbgfix]');
+    if (dbgFix) {
+      document.getElementById('debugModal').classList.remove('open');
+      openFixModal(dbgFix.dataset.dbgfix);
+      return;
+    }
+
+    if (t.closest('#dbgResetBtn')) {
+      USER_DICT = {};
+      USER_ALT = {};
+      USER_REPORTS = [];
+      safeSetJSON(STORAGE_KEYS.USER_DICT, {});
+      safeSetJSON(STORAGE_KEYS.ALT_DICT, {});
+      safeSetJSON(STORAGE_KEYS.REPORTS, []);
+      rebuildMasterDict();
+      renderLevelButtons();
+      renderWeirdBook();
+      renderDictationPreview();
+      renderDebugTab('health');
+      showToast('已清除快取並還原為內置預設字庫');
+      return;
+    }
+
+    if (t.closest('#nextLevelModalBtn')) {
+      document.getElementById('rootModal').classList.remove('open');
+      return;
+    }
+
+    /* 關閉彈窗 */
+    const closeBtn = t.closest('[data-close]');
+    if (closeBtn) {
+      document.getElementById(closeBtn.dataset.close).classList.remove('open');
+      return;
+    }
+    if (t.classList.contains('modal-backdrop')) {
+      t.classList.remove('open');
+    }
+  });
+
+  document.getElementById('dictInput').addEventListener('input', renderDictationPreview);
+
+  document.getElementById('cj3FileInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const res = importStandardCj3Text(String(ev.target.result || ''));
+      const total = Object.keys(MASTER_DICT).length;
+      showToast(`✅ 匯入完成！新增 ${res.newCharsCount.toLocaleString()} 字（目前字庫：${total.toLocaleString()} 字）`);
+    };
+    reader.readAsText(file, 'UTF-8');
+    e.target.value = '';
+  });
+
+  /* 實體鍵盤支援 + Ctrl+Shift+D 開啟老師面板 */
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === 'D') {
+      e.preventDefault();
+      renderDebugTab('health');
+      document.getElementById('debugModal').classList.add('open');
+      return;
+    }
+    if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) {
+      return;
+    }
+    const k = e.key.toUpperCase();
+    if (/^[A-Z]$/.test(k)) {
+      handleTypingKey(k);
+    } else if (e.key === 'Backspace') {
+      const st = getActiveTypingState();
+      if (st && st.typed.length) {
+        st.typed.pop();
+        renderStage(Object.keys(stageStates).find(key => stageStates[key] === st));
+      }
+    }
+  });
+
+  /* 啟動初始化 */
+  rebuildMasterDict();
+  renderKeyboard();
+  renderRootsTab();
+  renderAuxTab();
+  renderRulesTab();
+  renderWeirdBook();
+  renderDictationPreview();
+  renderAchieveTab();
+})();
+</script>
+</body>
+</html>
